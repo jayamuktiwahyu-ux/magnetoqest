@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="MagnetoQuest: laboratorium virtual medan magnet kawat lurus dan solenoida untuk siswa SMA kelas XII.">
@@ -1374,8 +1374,616 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 @media (min-width:1700px){#hero,#hero #mqcast{--cw:clamp(420px,min(30vw,64vh),700px)}}
 @media (max-height:640px) and (min-width:900px){#hero,#hero #mqcast{--cw:clamp(200px,54vh,340px)}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.__MQ_DELAY_INIT = true;</script>
+<style id="mq-auth-dash-css">
+/* ===== MAGNETOQUEST AUTH, DASHBOARD & AUTOSAVE UI ===== */
+#nav-dash[hidden], #nav-auth-btn[hidden], #nav-user-btn[hidden] { display: none !important; }
+#nav-auth-btn, #nav-user-btn {
+  order: 9;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+#nav-auth-btn {
+  background: var(--ac);
+  color: var(--onac);
+  border-color: var(--ac);
+}
+#nav-user-btn {
+  background: var(--soft);
+  color: var(--tx);
+  border-color: var(--bd);
+}
+#nav-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ac);
+  color: var(--onac);
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+#nav-uname {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Auth Section */
+#auth {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: calc(var(--navh) + 28px) var(--s2) 56px;
+}
+.mq-auth-wrap {
+  max-width: 470px;
+  margin: 0 auto;
+  animation: mqIn .35s ease both;
+}
+.mq-auth-wrap.wide {
+  max-width: 540px;
+}
+.mq-auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.mq-auth-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--ac);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.mq-auth-brand-text {
+  text-align: left;
+}
+.mq-auth-brand-text strong {
+  display: block;
+  font-size: 18px;
+  color: var(--tx);
+  line-height: 1.2;
+}
+.mq-auth-brand-text strong b {
+  color: var(--ac);
+}
+.mq-auth-brand-text span {
+  font-size: 12.5px;
+  color: var(--mu);
+}
+.mq-auth-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(11, 27, 59, 0.05);
+}
+.mq-auth-card h1 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: var(--tx);
+}
+.mq-auth-sub {
+  font-size: 14px;
+  color: var(--mu);
+  margin: 0 0 20px;
+  line-height: 1.55;
+}
+.mq-field {
+  margin-bottom: 14px;
+}
+.mq-field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tx);
+  margin-bottom: 6px;
+}
+.mq-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mq-input-icon {
+  position: absolute;
+  left: 13px;
+  width: 18px;
+  height: 18px;
+  color: var(--mu);
+  pointer-events: none;
+}
+.mq-input-wrap input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px 10px 40px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--tx);
+  font: 400 14.5px var(--f);
+  transition: border-color .2s, box-shadow .2s;
+}
+.mq-input-wrap input.has-eye {
+  padding-right: 44px;
+}
+.mq-input-wrap input:focus {
+  border-color: var(--ac);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--sky);
+}
+.mq-input-wrap input.bad {
+  border-color: var(--rd) !important;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.14);
+}
+.mq-eye-btn {
+  position: absolute;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--mu);
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.mq-eye-btn:hover {
+  color: var(--ac);
+  background: var(--soft) !important;
+}
+.mq-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mq-auth-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 16px;
+}
+.mq-link-btn {
+  border: 0 !important;
+  background: none !important;
+  padding: 2px 0 !important;
+  min-height: 0 !important;
+  color: var(--ac);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mq-link-btn:hover {
+  text-decoration: underline;
+}
+.mq-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.mq-auth-foot {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bd);
+  text-align: center;
+  font-size: 14px;
+  color: var(--mu);
+}
+.mq-alert {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  display: none;
+}
+.mq-alert.show { display: block; animation: mqIn .2s ease both; }
+.mq-alert.err { background: rgba(198, 40, 40, 0.1); border: 1px solid rgba(198, 40, 40, 0.35); color: var(--rd); }
+.mq-alert.ok { background: rgba(21, 128, 61, 0.1); border: 1px solid rgba(21, 128, 61, 0.35); color: var(--gr); }
+.mq-alert.warn { background: rgba(217, 119, 6, 0.12); border: 1px solid rgba(217, 119, 6, 0.35); color: var(--or); }
+.mq-alert.info { background: var(--soft); border: 1px solid var(--bd); color: var(--tx); }
+
+.mq-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mqSpin .7s linear infinite;
+  display: inline-block;
+}
+@keyframes mqSpin { to { transform: rotate(360deg); } }
+
+/* Dashboard Section */
+#dashboard {
+  min-height: 100vh;
+  background: var(--bg);
+  padding: calc(var(--navh) + 28px) var(--s3) 72px;
+}
+.mq-dash-wrap {
+  max-width: var(--W);
+  margin: 0 auto;
+  animation: mqIn .35s ease both;
+}
+.mq-dash-header {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mq-dash-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mq-dash-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ac), #3b82f6);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.mq-dash-greet {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ac);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.mq-dash-name {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  color: var(--tx);
+  margin: 0;
+}
+.mq-dash-meta {
+  font-size: 13.5px;
+  color: var(--mu);
+  margin-top: 2px;
+}
+.mq-dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mq-dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.mq-dash-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 24px;
+}
+.mq-dash-card h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+.mq-prog-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.mq-prog-pct {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ac);
+  font-family: var(--mono);
+}
+.mq-prog-stage {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mu);
+}
+.mq-prog-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--soft);
+  border: 1px solid var(--bd);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.mq-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ac), #2563eb);
+  border-radius: 99px;
+  transition: width .4s ease;
+}
+.mq-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.mq-stat-chip {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.mq-stat-chip span {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+  margin-bottom: 2px;
+}
+.mq-stat-chip strong {
+  font-size: 16px;
+  font-family: var(--mono);
+  color: var(--tx);
+}
+.mq-cta-main {
+  width: 100%;
+  min-height: 54px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.mq-cta-sub {
+  font-size: 13px;
+  color: var(--mu);
+  margin: 8px 0 0;
+  text-align: center;
+}
+.mq-info-list {
+  display: grid;
+  gap: 10px;
+}
+.mq-info-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 14px;
+}
+.mq-info-item span {
+  color: var(--mu);
+}
+.mq-info-item strong {
+  color: var(--tx);
+  text-align: right;
+  word-break: break-word;
+}
+.mq-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.mq-stage-card {
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--card);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .2s, transform .15s;
+}
+.mq-stage-card:hover:not(:disabled) {
+  border-color: var(--ac);
+  transform: translateY(-1px);
+}
+.mq-stage-card.is-done {
+  border-color: rgba(21, 128, 61, 0.35);
+}
+.mq-stage-card.is-cur {
+  border-color: var(--ac);
+  background: var(--soft);
+}
+.mq-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.mq-stage-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+}
+.mq-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.mq-badge.done {
+  background: rgba(21, 128, 61, 0.14);
+  color: var(--gr);
+}
+.mq-badge.cur {
+  background: rgba(29, 78, 216, 0.14);
+  color: var(--ac);
+}
+.mq-badge.todo {
+  background: rgba(100, 116, 139, 0.14);
+  color: var(--mu);
+}
+.mq-stage-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--tx);
+  line-height: 1.35;
+}
+.mq-stage-detail {
+  font-size: 12.5px;
+  color: var(--mu);
+  line-height: 1.4;
+}
+
+/* Autosave Bar inside #flow & Sync Badge */
+#mq-save-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+}
+.mq-save-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mq-save-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#mq-back-dash, #mq-save-now {
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  border-radius: 9px !important;
+}
+.mq-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--soft);
+  border: 1px solid var(--bd);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tx);
+}
+.mq-sync-time {
+  font-size: 12px;
+  color: var(--mu);
+}
+
+/* Profile & Reset Modal */
+#mq-profile-modal[hidden] { display: none !important; }
+#mq-profile-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(8, 18, 38, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.mq-modal-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: mqIn .2s ease both;
+}
+.mq-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.mq-modal-head h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.mq-modal-close {
+  width: 34px;
+  height: 34px;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 8px;
+}
+.mq-danger-zone {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(198, 40, 40, 0.35);
+  background: rgba(198, 40, 40, 0.06);
+}
+.mq-danger-btn {
+  border-color: var(--rd) !important;
+  color: var(--rd) !important;
+}
+.mq-danger-btn.solid {
+  background: var(--rd) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 980px) {
+  .mq-dash-grid { grid-template-columns: 1fr; }
+  .mq-stages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .mq-grid-2 { grid-template-columns: 1fr; }
+  .mq-stats-row { grid-template-columns: 1fr; }
+  .mq-stages-grid { grid-template-columns: 1fr; }
+  .mq-auth-card { padding: 20px; }
+  #nav #nav-auth-btn, #nav #nav-user-btn { order: 11; min-height: 34px; padding: 4px 10px; font-size: 12px; }
+  #nav #nav-uname { display: none; }
+}
+</style>
 </head><body>
-<nav id="nav" aria-label="Menu utama"><div class="ni"><button data-v="hero">Beranda</button><button data-v="flow">Belajar</button></div><div class="nl" aria-label="Logo HIMAFI dan UIN Raden Intan Lampung"><span><img src="data:image/jpeg;base64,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" alt="Logo HIMAFI" width="225" height="225"></span><span><img src="data:image/jpeg;base64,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" alt="Logo UIN Raden Intan Lampung" width="225" height="225"></span></div><button type="button" class="nbrand" data-v="hero" aria-label="MagnetoQuest, ke Beranda"><span>Magneto</span><b>Quest</b></button><button id="tm" aria-haspopup="dialog" aria-expanded="false" aria-label="Waktu belajar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmt">Waktu</span></button><button id="sv" aria-haspopup="dialog" aria-expanded="false" aria-label="Pengaturan suara"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="ab" data-v="about">Tentang</button><button id="th" aria-label="Ganti tema terang atau gelap"><span class="mdt">Tema </span>gelap</button><button id="lg" aria-label="Bahasa / Language"><b>ID</b> / EN</button></nav>
+<nav id="nav" aria-label="Menu utama"><div class="ni"><button data-v="hero">Beranda</button><button data-v="dashboard" id="nav-dash" hidden>Dashboard</button><button data-v="flow">Belajar</button></div><div class="nl" aria-label="Logo HIMAFI dan UIN Raden Intan Lampung"><span><img src="data:image/jpeg;base64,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" alt="Logo HIMAFI" width="225" height="225"></span><span><img src="data:image/jpeg;base64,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" alt="Logo UIN Raden Intan Lampung" width="225" height="225"></span></div><button type="button" class="nbrand" data-v="hero" aria-label="MagnetoQuest, ke Beranda"><span>Magneto</span><b>Quest</b></button><button id="tm" aria-haspopup="dialog" aria-expanded="false" aria-label="Waktu belajar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmt">Waktu</span></button><button id="sv" aria-haspopup="dialog" aria-expanded="false" aria-label="Pengaturan suara"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="ab" data-v="about">Tentang</button><button id="th" aria-label="Ganti tema terang atau gelap"><span class="mdt">Tema </span>gelap</button><button id="lg" aria-label="Bahasa / Language"><b>ID</b> / EN</button><button type="button" id="nav-auth-btn">Masuk</button><button type="button" id="nav-user-btn" hidden aria-label="Buka Dashboard Siswa"><span id="nav-avatar"></span><span id="nav-uname"></span></button></nav>
 <div id="tmp" role="dialog" aria-label="Waktu belajar" hidden>
 <div class="tph"><b>Waktu belajar</b><button id="tmx" aria-label="Tutup">×</button></div>
 <div class="tpd" id="tpd">00:00</div><p class="sub" id="tpm" style="margin:0 0 8px;text-align:center"></p>
@@ -1393,6 +2001,291 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 </div>
 <noscript><div class="wrap">Halaman ini membutuhkan JavaScript untuk menjalankan simulasi.</div></noscript>
 
+<section id="auth" style="display:none">
+  <div class="mq-auth-wrap" id="mq-auth-wrap">
+    <div class="mq-auth-brand">
+      <div class="mq-auth-logo" aria-hidden="true">M</div>
+      <div class="mq-auth-brand-text">
+        <strong>Magneto<b>Quest</b></strong>
+        <span>Laboratorium Virtual Fisika SMA Kelas XII</span>
+      </div>
+    </div>
+
+    <div class="mq-auth-card">
+      <div id="auth-config-warn" class="mq-alert warn">
+        <b>Konfigurasi Supabase belum diisi.</b> Lengkapi <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> pada konfigurasi script agar registrasi, login, dan sinkronisasi progres database aktif.
+      </div>
+
+      <div id="auth-boot-msg" class="mq-alert info">Memeriksa sesi login...</div>
+
+      <!-- LOGIN VIEW -->
+      <div id="auth-login-view">
+        <h1>Masuk ke Akun Siswa</h1>
+        <p class="mq-auth-sub">Masuk untuk menyimpan otomatis dan melanjutkan progres belajar MagnetoQuest milikmu.</p>
+        <div id="login-msg" class="mq-alert" role="alert"></div>
+        <form id="login-form" novalidate>
+          <div class="mq-field">
+            <label for="login-email">Email</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <input id="login-email" type="email" autocomplete="email" placeholder="nama@sekolah.sch.id" required>
+            </div>
+          </div>
+          <div class="mq-field">
+            <label for="login-password">Password</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="login-password" class="has-eye" type="password" autocomplete="current-password" placeholder="Minimal 8 karakter" required>
+              <button type="button" class="mq-eye-btn" data-eye="login-password" aria-label="Tampilkan atau sembunyikan password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mq-auth-row">
+            <button type="button" class="mq-link-btn" id="btn-to-forgot">Lupa password?</button>
+          </div>
+          <button type="submit" class="solid mq-submit-btn" id="login-submit">Masuk</button>
+        </form>
+        <div class="mq-auth-foot">
+          Belum punya akun? <button type="button" class="mq-link-btn" id="btn-to-register">Daftar</button>
+        </div>
+      </div>
+
+      <!-- REGISTER VIEW -->
+      <div id="auth-register-view" style="display:none">
+        <h1>Daftar Akun Siswa</h1>
+        <p class="mq-auth-sub">Isi seluruh data dengan benar agar progres dan laporanmu tercatat atas namamu.</p>
+        <div id="reg-msg" class="mq-alert" role="alert"></div>
+        <form id="register-form" novalidate>
+          <div class="mq-field">
+            <label for="reg-name">Nama lengkap</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+              <input id="reg-name" type="text" autocomplete="name" placeholder="Contoh: Siti Rahmawati" required>
+            </div>
+          </div>
+          <div class="mq-field">
+            <label for="reg-email">Email</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <input id="reg-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+            </div>
+          </div>
+          <div class="mq-grid-2">
+            <div class="mq-field">
+              <label for="reg-class">Kelas</label>
+              <div class="mq-input-wrap">
+                <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <input id="reg-class" type="text" placeholder="XII IPA 1" required>
+              </div>
+            </div>
+            <div class="mq-field">
+              <label for="reg-absen">Nomor absen</label>
+              <div class="mq-input-wrap">
+                <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>
+                <input id="reg-absen" type="text" inputmode="numeric" placeholder="14" required>
+              </div>
+            </div>
+          </div>
+          <div class="mq-field">
+            <label for="reg-password">Password (minimal 8 karakter)</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="reg-password" class="has-eye" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
+              <button type="button" class="mq-eye-btn" data-eye="reg-password" aria-label="Tampilkan atau sembunyikan password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mq-field">
+            <label for="reg-password2">Konfirmasi password</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="reg-password2" class="has-eye" type="password" autocomplete="new-password" placeholder="Ulangi password" required>
+              <button type="button" class="mq-eye-btn" data-eye="reg-password2" aria-label="Tampilkan atau sembunyikan konfirmasi password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="solid mq-submit-btn" id="reg-submit">Daftar Sekarang</button>
+        </form>
+        <div class="mq-auth-foot">
+          Sudah punya akun? <button type="button" class="mq-link-btn" id="btn-to-login">Masuk</button>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD VIEW -->
+      <div id="auth-forgot-view" style="display:none">
+        <h1>Lupa Password</h1>
+        <p class="mq-auth-sub">Masukkan email akunmu. Kami akan mengirimkan tautan untuk mengatur ulang password.</p>
+        <div id="forgot-msg" class="mq-alert" role="alert"></div>
+        <form id="forgot-form" novalidate>
+          <div class="mq-field">
+            <label for="forgot-email">Email terdaftar</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <input id="forgot-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+            </div>
+          </div>
+          <button type="submit" class="solid mq-submit-btn" id="forgot-submit">Kirim Tautan Reset Password</button>
+        </form>
+        <div class="mq-auth-foot">
+          <button type="button" class="mq-link-btn" id="btn-forgot-back">← Kembali ke halaman Masuk</button>
+        </div>
+      </div>
+
+      <!-- PASSWORD RECOVERY VIEW -->
+      <div id="auth-recovery-view" style="display:none">
+        <h1>Buat Password Baru</h1>
+        <p class="mq-auth-sub">Masukkan password baru minimal 8 karakter untuk mengamankan akunmu.</p>
+        <div id="rec-msg" class="mq-alert" role="alert"></div>
+        <form id="recovery-form" novalidate>
+          <div class="mq-field">
+            <label for="rec-password">Password baru</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="rec-password" class="has-eye" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
+              <button type="button" class="mq-eye-btn" data-eye="rec-password" aria-label="Tampilkan atau sembunyikan password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="mq-field">
+            <label for="rec-password2">Konfirmasi password baru</label>
+            <div class="mq-input-wrap">
+              <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input id="rec-password2" class="has-eye" type="password" autocomplete="new-password" placeholder="Ulangi password baru" required>
+              <button type="button" class="mq-eye-btn" data-eye="rec-password2" aria-label="Tampilkan atau sembunyikan password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="solid mq-submit-btn" id="rec-submit">Simpan Password Baru</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" style="display:none">
+  <div class="mq-dash-wrap">
+    <!-- A. HEADER -->
+    <div class="mq-dash-header">
+      <div class="mq-dash-user">
+        <div class="mq-dash-avatar" id="dash-avatar">MQ</div>
+        <div>
+          <div class="mq-dash-greet">Selamat datang di MagnetoQuest</div>
+          <h1 class="mq-dash-name" id="dash-name">Siswa</h1>
+          <div class="mq-dash-meta" id="dash-meta">-</div>
+        </div>
+      </div>
+      <div class="mq-dash-actions">
+        <span class="mq-sync-pill" id="dash-sync-pill">
+          <span id="dash-sync-dot">🟢</span>
+          <span id="dash-sync-text">Tersimpan</span>
+        </span>
+        <button type="button" id="dash-profile-btn">Profil &amp; Pengaturan</button>
+        <button type="button" id="dash-logout-btn">Keluar</button>
+      </div>
+    </div>
+
+    <!-- B & C & E. PROGRESS + INFORMASI SISWA -->
+    <div class="mq-dash-grid">
+      <div class="mq-dash-card">
+        <h2>Perjalanan Belajarmu</h2>
+        <div class="mq-prog-top">
+          <div class="mq-prog-pct" id="dash-pct">0% Selesai</div>
+          <div class="mq-prog-stage" id="dash-stage-lbl">Tahap 1 dari 8</div>
+        </div>
+        <div class="mq-prog-track"><div class="mq-prog-fill" id="dash-prog-bar" style="width:0%"></div></div>
+        <div class="mq-stats-row">
+          <div class="mq-stat-chip"><span>Data Eksperimen</span><strong id="dash-stat-exp">0 / 15</strong></div>
+          <div class="mq-stat-chip"><span>Uji Logam</span><strong id="dash-stat-uji">0 / 6</strong></div>
+          <div class="mq-stat-chip"><span>Nilai Misi</span><strong id="dash-stat-score">0 / 100</strong></div>
+        </div>
+        <button type="button" class="solid mq-cta-main" id="dash-cta">MULAI PEMBELAJARAN →</button>
+        <p class="mq-cta-sub" id="dash-cta-sub">Siap memulai tahap 1: Identitas</p>
+        <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap">
+          <span class="mq-sync-time" id="dash-last-saved">Terakhir disimpan: belum ada</span>
+          <button type="button" id="dash-save-now" style="min-height:36px;padding:6px 12px;font-size:13px">Simpan Progres</button>
+        </div>
+      </div>
+
+      <div class="mq-dash-card">
+        <h2>Informasi Siswa</h2>
+        <div class="mq-info-list">
+          <div class="mq-info-item"><span>Nama lengkap</span><strong id="info-name">-</strong></div>
+          <div class="mq-info-item"><span>Email</span><strong id="info-email">-</strong></div>
+          <div class="mq-info-item"><span>Kelas</span><strong id="info-class">-</strong></div>
+          <div class="mq-info-item"><span>Nomor absen</span><strong id="info-absen">-</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. STATUS PEMBELAJARAN (8 TAHAP) -->
+    <div class="mq-dash-card">
+      <h2>Status Pembelajaran (8 Tahap)</h2>
+      <div class="mq-stages-grid" id="dash-stages-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL PROFIL & RESET PROGRES -->
+<div id="mq-profile-modal" role="dialog" aria-modal="true" aria-labelledby="mq-prof-title" hidden>
+  <div class="mq-modal-card">
+    <div class="mq-modal-head">
+      <h2 id="mq-prof-title">Profil Siswa</h2>
+      <button type="button" class="mq-modal-close" id="mq-prof-close" aria-label="Tutup">×</button>
+    </div>
+    <form id="mq-prof-form">
+      <div class="mq-field">
+        <label for="prof-name">Nama lengkap</label>
+        <div class="mq-input-wrap">
+          <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          <input id="prof-name" type="text" required>
+        </div>
+      </div>
+      <div class="mq-field">
+        <label for="prof-email">Email akun</label>
+        <div class="mq-input-wrap">
+          <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input id="prof-email" type="email" readonly disabled>
+        </div>
+      </div>
+      <div class="mq-grid-2">
+        <div class="mq-field">
+          <label for="prof-class">Kelas</label>
+          <div class="mq-input-wrap">
+            <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <input id="prof-class" type="text" required>
+          </div>
+        </div>
+        <div class="mq-field">
+          <label for="prof-absen">Nomor absen</label>
+          <div class="mq-input-wrap">
+            <svg class="mq-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>
+            <input id="prof-absen" type="text" required>
+          </div>
+        </div>
+      </div>
+      <div id="prof-msg" class="mq-alert"></div>
+      <button type="submit" class="solid mq-submit-btn" id="prof-save-btn">Simpan Perubahan Profil</button>
+    </form>
+
+    <div class="mq-danger-zone">
+      <strong style="display:block;margin-bottom:4px;color:var(--rd)">Reset Progres Pembelajaran</strong>
+      <p class="sub" style="margin:0 0 10px">Mengulang pembelajaran dari awal (Tahap 1). Tindakan ini hanya terjadi jika kamu mengonfirmasi di sini, tidak saat logout atau pindah halaman.</p>
+      <button type="button" class="mq-danger-btn" id="btn-reset-arm">Reset Progres dari Awal</button>
+      <div id="reset-confirm-box" hidden style="margin-top:10px">
+        <p style="font-size:13px;font-weight:600;margin:0 0 8px;color:var(--rd)">Yakin ingin menghapus seluruh data eksperimen, jawaban, dan nilai?</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="solid mq-danger-btn" id="btn-reset-confirm">Ya, Reset Semua Progres</button>
+          <button type="button" id="btn-reset-cancel">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <section id="hero"><canvas id="hc" aria-hidden="true"></canvas>
 <div id="mqcast" aria-hidden="true">
 <div class="mqbk"><i class="b1"></i><i class="b4"></i><i class="b2"></i><i class="b3"></i></div>
@@ -1482,6 +2375,19 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 </div></div></div></section>
 
 <section id="flow" style="display:none"><div class="wrap">
+<div id="mq-save-bar" aria-live="polite">
+  <div class="mq-save-left">
+    <button type="button" id="mq-back-dash">← Dashboard</button>
+    <span class="mq-sync-pill" id="mq-save-status">
+      <span id="mq-save-dot">🟢</span>
+      <span id="mq-save-text">Tersimpan</span>
+    </span>
+  </div>
+  <div class="mq-save-right">
+    <span class="mq-sync-time" id="mq-save-time">Terakhir disimpan: -</span>
+    <button type="button" id="mq-save-now">Simpan Progres</button>
+  </div>
+</div>
 
 
 <div class="st on" id="st1"><div class="hd"><h1 class="pt">Identitas</h1></div><div class="bridge" data-b="1"><p class="bi">Kamu akan membantu menjelaskan masalah pemilahan sampah logam dengan konsep Fisika. Isi identitasmu, lalu pelajari masalahnya di tahap Materi.</p><p class="bn" hidden>Identitasmu sudah lengkap. Lanjut ke Materi.</p></div>
@@ -1838,7 +2744,7 @@ const EX={
 3:{t:"Percobaan 3. Pengaruh jarak pada kawat lurus",mode:2,xs:"r",xn:"jarak",xl:"Jarak r (m)",unit:"m",vals:[0.05,0.1,0.2,0.4,0.5],goal:"Mengamati pengaruh jarak r dari kawat lurus berarus terhadap B.",ubah:"Jarak r (penggeser Jarak)",jaga:"Kuat arus I (2 A)",amati:"Nilai B pada tiap jarak",pre:{I:2,r:0.05},next:"Silakan lanjutkan ke analisis hasil."}};
 const ck=(k,r)=>k==1?r.n+"|"+r.mu:k==2?r.I+"|"+r.mu:""+r.I;
 const ctxt=(k,r)=>k==1?"n = "+r.n+" lilitan/m dan μr = "+r.mu:k==2?"I = "+r.I+" A dan μr = "+r.mu:"I = "+r.I+" A";
-function toast(msg,type){if(type=="err"&&!/^Waktu habis/.test(msg))sfx("no");const t=$("toast");t.textContent=msg;t.className="show "+(type||"info");clearTimeout(toastT);toastT=setTimeout(()=>{t.className=""},type=="ok"?5500:4500)}
+function toast(msg,type){if(window.__mqRestoring)return;if(type=="err"&&!/^Waktu habis/.test(msg))sfx("no");const t=$("toast");t.textContent=msg;t.className="show "+(type||"info");clearTimeout(toastT);toastT=setTimeout(()=>{t.className=""},type=="ok"?5500:4500)}
 function chips(id){$(id).innerHTML=[1,2,3].map(k=>`<button data-k="${k}" class="${k==ex?"on":""}">Percobaan ${k} (${exps[k].length}/${TARGET})</button>`).join("")}
 function selectEx(k){ex=k;redoArm=false;if(!exps[k].length)prep();renderInfo();renderT()}
 function pickEx(e){const b=e.target.closest("button");if(!b||!b.dataset.k)return;const k=+b.dataset.k;if(e.currentTarget.id=="exc")selectEx(k);else{ex=k;renderInfo();renderT()}}
@@ -2060,8 +2966,8 @@ const SFX={
  no(){tone(320,0,.22,"sawtooth",.11,180);tone(240,.16,.4,"sawtooth",.11,90);tone(110,0,.3,"square",.06)},
  tit2(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.08,.2,"triangle",.14));[1047,1319,1568,2093].forEach(f=>tone(f,.52,.8,"triangle",.1));for(let i=0;i<5;i++)tone(2400+Math.random()*1800,.5+i*.09,.15,"sine",.05);whoosh(.45,.6,800,5000,.05)},
  alarm(){for(let i=0;i<6;i++){tone(1000,i*.32,.16,"square",.09,1250);tone(1400,i*.32+.16,.14,"square",.09,1100)}}};
-const sfx=(n,a)=>{if(n=="alarm"?TM.alarm:soundOn)SFX[n](a)};
-function confetti(x,y,n){if(reduce)return;const C=["#1d4ed8","#22d3ee","#ffb020","#4ade80","#ff6b6b"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";const a=Math.random()*Math.PI*2,r=60+Math.random()*130;e.style.cssText="left:"+x+"px;top:"+y+"px;background:"+C[i%5]+";--dx:"+Math.cos(a)*r+"px;--dy:"+(Math.sin(a)*r-60)+"px;--rt:"+(Math.random()*540-270)+"deg";document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+const sfx=(n,a)=>{if(window.__mqRestoring)return;if(n=="alarm"?TM.alarm:soundOn)SFX[n](a)};
+function confetti(x,y,n){if(reduce||window.__mqRestoring)return;const C=["#1d4ed8","#22d3ee","#ffb020","#4ade80","#ff6b6b"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";const a=Math.random()*Math.PI*2,r=60+Math.random()*130;e.style.cssText="left:"+x+"px;top:"+y+"px;background:"+C[i%5]+";--dx:"+Math.cos(a)*r+"px;--dy:"+(Math.sin(a)*r-60)+"px;--rt:"+(Math.random()*540-270)+"deg";document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
 function plus(x,y,t){if(reduce)return;const e=document.createElement("b");e.className="plus";e.textContent=t;e.style.left=x+"px";e.style.top=y+"px";document.body.appendChild(e);setTimeout(()=>e.remove(),1050)}
 function updSv(){$("sv").classList.toggle("off",!soundOn)}
 function setSound(v){soundOn=v;$("sve").checked=v;$("snd").textContent=v?"Suara: hidup":"Suara: mati";updSv()}
@@ -2247,7 +3153,7 @@ chRender();hqRender();
 let simDone=0;setInterval(()=>{if(!simDone&&stage==3&&!stMsg(3)){simDone=1;toast("Simulasi selesai. Tebakan dan empat tantangan sudah dikerjakan. Lanjutkan ke Eksperimen.","ok");sfx("tit2");confetti(innerWidth/2,innerHeight/3,50)}},700);
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled||b.id=="svt"||b.id=="go")return;if(performance.now()-LASTSND>40&&soundOn)SFX.pop()});
-show("hero");
+if(!window.__MQ_DELAY_INIT)show("hero");
 
 (function(){const P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P){const f=P.fillText;P.fillText=function(t,...a){return f.call(this,LANG=="en"&&typeof t=="string"&&/[a-z]/.test(t)?trf(t):t,...a)}}})();
 (function(){const rb=reportBody;reportBody=function(i){const h=rb(i);return LANG=="en"?trHTML(h):h};const fr=fullReport;fullReport=function(){const h=fr();return LANG=="en"?h.replace('<html lang="id">','<html lang="en">').replace("<title>Laporan MagnetoQuest</title>","<title>MagnetoQuest Report</title>").replace("Cetak atau simpan sebagai PDF","Print or save as PDF"):h};const bt=buildText;buildText=function(){const t=bt();return LANG=="en"?t.split("\n").map(l=>{const i=l.indexOf(": ");return trf(l)}).join("\n"):t}})();
@@ -2440,7 +3346,7 @@ let lastGate="";setInterval(()=>{if($("flow").style.display=="none")return;const
 <script id="mq-v24js">
 (function(){
 Object.assign(I18N,{"Betulkan variabel kontrol sampai semua bertanda ✓.":"Fix the control variables until all show ✓.","Memperpanjang kabel saja":"Only making the cable longer","Arusnya selalu kurang":"The current is always too low"});
-(function(){var rfv={},r2=rflRender;
+(function(){var rfv={},r2=rflRender;window.__mqRfvGet=function(){return rfv};window.__mqRfvSet=function(v){rfv=v&&typeof v==="object"?Object.assign({},v):{}};
 rflRender=function(id,key){r2(id,key);var c=$(id);if(!c)return;var qs=[].slice.call(c.querySelectorAll(".rq"));if(qs.length<2)return;
 var ok=function(i){return rfs[key+i]&&rfs[key+i].ok};
 if(rfv[key]==null){var f=qs.findIndex(function(_,i){return !ok(i)});rfv[key]=f<0?qs.length-1:f}
@@ -2498,7 +3404,7 @@ coachShow=function(n){coachHide();end();if(coachBlk){coachBlk=false;return}clear
 window.mqTour={start:start,end:end};
 })();
 (function(){
-var wr={1:[],2:[],3:[]},W=$("ro").onclick,r0=renderRel;
+var wr={1:[],2:[],3:[]},W=$("ro").onclick,r0=renderRel;window.__mqWrGet=function(){return wr};window.__mqWrSet=function(v){wr={1:[],2:[],3:[]};if(v&&typeof v==="object"){[1,2,3].forEach(function(k){if(Array.isArray(v[k]))wr[k]=v[k].slice()})}};
 function mark(){var k=ex,c=REL[k][1],ro=$("ro"),rf=$("rf");if(!ro||!rf)return;
 [].forEach.call(ro.querySelectorAll("[data-rel]"),function(b){var i=+b.dataset.rel,w=wr[k].indexOf(i)>=0;
 if(anaOK[k]){if(i==c)b.classList.add("ok");else if(w||anaPick[k]===i)b.classList.add("no");b.disabled=true}
@@ -2587,6 +3493,1616 @@ window.phFit=function(src,w,h){
  var sx=(w-cw)/2,sy=(h-ch)/2,k=Math.min(1,900/cw,1200/ch),c2=document.createElement("canvas");
  c2.width=Math.round(cw*k);c2.height=Math.round(ch*k);c2.getContext("2d").drawImage(src,sx,sy,cw,ch,0,0,c2.width,c2.height);
  return stamp(c2).toDataURL("image/jpeg",.88)};
+})();
+</script>
+<script id="mq-auth-progress">
+(function(){
+"use strict";
+
+/* ============================================================================
+ * KONFIGURASI SUPABASE (Ganti placeholder ini dengan kredensial proyek Anda)
+ * PENTING: Hanya gunakan SUPABASE_URL dan SUPABASE_ANON_KEY (publishable key).
+ * JANGAN PERNAH menaruh service_role key atau secret key di file HTML/JS ini.
+ * ============================================================================ */
+const SUPABASE_CONFIG = {
+  SUPABASE_URL: "https://YOUR_PROJECT_REF.supabase.co",
+  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+};
+
+const PHOTO_BUCKET = "student-photos";
+const AUTOSAVE_DEBOUNCE_MS = 1200;
+
+const STAGE_TITLES = [
+  "Identitas",
+  "Materi Singkat",
+  "Simulasi Laboratorium",
+  "Eksperimen dan Pencatatan Data",
+  "Analisis Hasil Percobaan",
+  "Uji Logam",
+  "Misi",
+  "Hasil Akhir dan Kesimpulan"
+];
+
+let sb = null;
+let currentUser = null;
+let currentProfile = null;
+let hasStartedLearning = false;
+let photoStoragePath = null;
+let lastSavedAt = null;
+let syncState = "saved"; // "saved" | "saving" | "unsynced" | "error"
+let isDirty = false;
+let saveTimer = null;
+let retryTimer = null;
+let syncInFlight = false;
+let syncQueued = false;
+let currentView = "auth";
+
+function isConfigured() {
+  if (window.__MQ_SUPABASE_CLIENT__) return true;
+  const u = (SUPABASE_CONFIG.SUPABASE_URL || "").trim();
+  const k = (SUPABASE_CONFIG.SUPABASE_ANON_KEY || "").trim();
+  return Boolean(
+    u && k &&
+    !u.includes("YOUR_PROJECT_REF") &&
+    !k.includes("YOUR_SUPABASE_") &&
+    /^https?:\/\//i.test(u)
+  );
+}
+
+function getClient() {
+  if (window.__MQ_SUPABASE_CLIENT__) return window.__MQ_SUPABASE_CLIENT__;
+  if (sb) return sb;
+  if (!isConfigured()) return null;
+  if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
+  sb = window.supabase.createClient(
+    SUPABASE_CONFIG.SUPABASE_URL.trim(),
+    SUPABASE_CONFIG.SUPABASE_ANON_KEY.trim(),
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+  return sb;
+}
+
+/* ---------- Utilitas UI & Validasi ---------- */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function initialsOf(name, email) {
+  const s = (name || "").trim();
+  if (s) {
+    const parts = s.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return s.slice(0, 2).toUpperCase();
+  }
+  return ((email || "MQ")[0] || "M").toUpperCase();
+}
+
+function setAlert(id, msg, type) {
+  const el = $(id);
+  if (!el) return;
+  if (!msg) {
+    el.className = "mq-alert";
+    el.textContent = "";
+    return;
+  }
+  el.className = "mq-alert show " + (type || "info");
+  el.textContent = msg;
+}
+
+function setBtnLoading(btnId, loading, idleText, loadingText) {
+  const b = $(btnId);
+  if (!b) return;
+  b.disabled = !!loading;
+  if (loading) {
+    b.innerHTML = '<span class="mq-spinner" aria-hidden="true"></span><span>' + esc(loadingText || "Memproses...") + "</span>";
+  } else {
+    b.textContent = idleText;
+  }
+}
+
+function friendlyAuthError(err) {
+  const raw = String((err && (err.message || err.error_description)) || err || "");
+  const m = raw.toLowerCase();
+  if (m.includes("invalid login credentials")) return "Email atau password salah. Periksa kembali lalu coba lagi.";
+  if (m.includes("email not confirmed")) return "Email belum dikonfirmasi. Buka kotak masuk atau folder spam emailmu untuk mengonfirmasi akun.";
+  if (m.includes("user already registered") || m.includes("already been registered")) return "Email ini sudah terdaftar. Silakan masuk atau gunakan menu Lupa Password.";
+  if (m.includes("password should be at least")) return "Password minimal 8 karakter.";
+  if (m.includes("rate limit") || m.includes("too many requests")) return "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.";
+  if (m.includes("network") || m.includes("fetch")) return "Koneksi internet bermasalah. Periksa jaringanmu lalu coba lagi.";
+  if (m.includes("same password")) return "Password baru harus berbeda dari password sebelumnya.";
+  return raw || "Terjadi kesalahan saat memproses permintaan.";
+}
+
+function formatTimeID(iso) {
+  if (!iso) return "-";
+  try {
+    return new Date(iso).toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  } catch (_) {
+    return iso;
+  }
+}
+
+function pendingKey(uid) {
+  return "mq_pending_sync_" + uid;
+}
+
+function readPendingLocal(uid) {
+  if (!uid) return null;
+  try {
+    const raw = localStorage.getItem(pendingKey(uid));
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function writePendingLocal(uid, payload) {
+  if (!uid) return;
+  try {
+    localStorage.setItem(pendingKey(uid), JSON.stringify(payload));
+  } catch (_) {}
+}
+
+function clearPendingLocal(uid) {
+  if (!uid) return;
+  try {
+    localStorage.removeItem(pendingKey(uid));
+  } catch (_) {}
+}
+
+function updateSyncUI(status, customError) {
+  syncState = status;
+  const map = {
+    saved: ["🟢", "Tersimpan"],
+    saving: ["🔵", "Menyimpan..."],
+    error: ["🔴", "Gagal menyimpan"],
+    unsynced: ["🟡", "Belum tersinkronisasi"]
+  };
+  const pair = map[status] || map.unsynced;
+  const timeText = lastSavedAt ? ("Terakhir disimpan: " + formatTimeID(lastSavedAt)) : "Terakhir disimpan: belum tersimpan";
+
+  [["mq-save-dot", "mq-save-text"], ["dash-sync-dot", "dash-sync-text"]].forEach(([dId, tId]) => {
+    const d = $(dId), t = $(tId);
+    if (d) d.textContent = pair[0];
+    if (t) t.textContent = pair[1];
+  });
+  ["mq-save-time", "dash-last-saved"].forEach(id => {
+    const el = $(id);
+    if (el) el.textContent = customError && status === "error" ? (timeText + " · " + customError) : timeText;
+  });
+}
+
+/* ---------- Serialisasi & Restorasi State Pembelajaran ---------- */
+function getCompletedStages() {
+  const done = [];
+  for (let k = 1; k <= 7; k++) {
+    if (!stMsg(k)) done.push(k);
+  }
+  if (UNL() === 8 && $("kes").value.trim().length >= 20) done.push(8);
+  return done;
+}
+
+function getResumableStage() {
+  if (!hasStartedLearning && !idOk()) return 1;
+  const unlocked = UNL();
+  if (stage >= 1 && stage <= 8 && stMsg(stage)) {
+    return Math.min(stage, unlocked);
+  }
+  if (stage < unlocked) return unlocked;
+  return Math.max(1, Math.min(8, stage));
+}
+
+function serializeLearningState() {
+  const ev = evalQs();
+  const answeredCount = ev.filter(e => e.chosen != null).length;
+  const correctCount = ev.filter(e => e.ok).length;
+  const activeMatBtn = document.querySelector("#st2 .tabs button.on");
+  const activeP3Btn = document.querySelector("#p3t button.on");
+  const anaRfs = {}, ujiRfs = {};
+  Object.keys(rfs).forEach(k => {
+    if (k.startsWith("ana")) anaRfs[k] = rfs[k];
+    else if (k.startsWith("uji")) ujiRfs[k] = rfs[k];
+  });
+  const totalExpData = [1, 2, 3].reduce((acc, k) => acc + exps[k].length, 0);
+  const completedStages = getCompletedStages();
+  const nowIso = new Date().toISOString();
+
+  const stateObj = {
+    version: 1,
+    meta: {
+      has_started: !!hasStartedLearning,
+      last_view: currentView === "flow" ? "flow" : "dashboard",
+      saved_at: nowIso
+    },
+    stage_nav: {
+      stage: stage,
+      max_open: maxOpen,
+      vis: Array.from(vis),
+      ex: ex,
+      gw: gw
+    },
+    stage1_identity: {
+      full_name: $("nm").value,
+      class_name: $("kl").value,
+      student_number: $("absen").value,
+      completed: !stMsg(1)
+    },
+    stage2_material: {
+      seen_tabs: Array.from(mtSeen),
+      active_tab: activeMatBtn ? activeMatBtn.dataset.mt : "0",
+      completed: !stMsg(2)
+    },
+    stage3_simulation: {
+      pred_pick: predPick,
+      pred_correct: predPick === 1,
+      active_panel_tab: activeP3Btn ? activeP3Btn.dataset.p3 : "0",
+      q_step: qStep,
+      ch_i: chI,
+      ch_done: chDone.slice(0, 4),
+      hq_i: hqI,
+      hq_right: hqRight,
+      hq_ans: hqAns,
+      sim_done: simDone,
+      sim_params: {
+        mode: mode,
+        dir: dir,
+        paused: paused,
+        I: +$("I").value,
+        n: +$("n").value,
+        mu: +$("mu").value,
+        r: +$("r").value,
+        prepd: Object.assign({}, prepd)
+      },
+      completed: !stMsg(3)
+    },
+    stage4_experiment: {
+      active_ex: ex,
+      exps: {
+        1: exps[1].map(item => Object.assign({}, item)),
+        2: exps[2].map(item => Object.assign({}, item)),
+        3: exps[3].map(item => Object.assign({}, item))
+      },
+      counts: {
+        1: exps[1].length,
+        2: exps[2].length,
+        3: exps[3].length
+      },
+      total_saved: totalExpData,
+      exp_all: !!expAll,
+      exp_completed: {
+        1: exps[1].length >= TARGET,
+        2: exps[2].length >= TARGET,
+        3: exps[3].length >= TARGET
+      },
+      completed: !stMsg(4)
+    },
+    stage5_analysis: {
+      ana_pick: Object.assign({}, anaPick),
+      ana_ok: Object.assign({}, anaOK),
+      ana_seen: Array.from(anaSeen),
+      wrong_attempts: window.__mqWrGet ? window.__mqWrGet() : { 1: [], 2: [], 3: [] },
+      reflections_ana: anaRfs,
+      rfv_ana: window.__mqRfvGet ? (window.__mqRfvGet().ana ?? null) : null,
+      score: mqAna().val,
+      completed: !stMsg(5)
+    },
+    stage6_metal_test: {
+      selected_metal: sm,
+      em_on: !!emOn,
+      tests: tests.map(item => Object.assign({}, item)),
+      ct_done: Object.assign({}, ctDone),
+      uji_done: ujiDone,
+      reflections_uji: ujiRfs,
+      rfv_uji: window.__mqRfvGet ? (window.__mqRfvGet().uji ?? null) : null,
+      score: mqUji().val,
+      completed: !stMsg(6)
+    },
+    stage7_mission: {
+      sel: sel.slice(0, 10),
+      snap: snap.slice(0, 10),
+      last_question_index: qi,
+      answered_count: answeredCount,
+      correct_count: correctCount,
+      final_score: score(ev),
+      completed: !stMsg(7)
+    },
+    stage8_final: {
+      conclusion: $("kes").value,
+      report_identity: {
+        full_name: $("nm").value.trim(),
+        class_name: $("kl").value.trim(),
+        student_number: $("absen").value.trim()
+      },
+      photo_storage_path: photoStoragePath || null,
+      completed: completedStages.includes(8)
+    }
+  };
+
+  return {
+    current_stage: stage,
+    max_open_stage: maxOpen,
+    completed_stages: completedStages,
+    progress_percentage: prog(),
+    learning_state: stateObj,
+    last_activity_at: nowIso
+  };
+}
+
+function resetAppRuntimeState() {
+  window.__mqRestoring = true;
+  try {
+    clearTimeout(saveTimer);
+    clearTimeout(retryTimer);
+    saveTimer = null;
+    retryTimer = null;
+    isDirty = false;
+    syncQueued = false;
+    hasStartedLearning = false;
+    photoStoragePath = null;
+    lastSavedAt = null;
+
+    stage = 1;
+    maxOpen = 1;
+    vis.clear();
+    vis.add(1);
+    ex = 1;
+    gw = 1;
+    mode = 1;
+    dir = 1;
+    paused = false;
+    emOn = true;
+    sm = 0;
+    predPick = null;
+    last = null;
+    qStep = 0;
+    chI = 0;
+    for (let i = 0; i < 4; i++) chDone[i] = false;
+    hqI = HQ.length;
+    hqRight = 0;
+    hqAns = false;
+    simDone = 0;
+    expAll = false;
+    ujiDone = 0;
+    qi = 0;
+    lastGate = "";
+
+    [1, 2, 3].forEach(k => exps[k].splice(0, exps[k].length));
+    tests.splice(0, tests.length);
+    for (let i = 0; i < 10; i++) { sel[i] = null; snap[i] = null; }
+    mtSeen.clear();
+    mtSeen.add("0");
+    anaSeen.clear();
+
+    [anaOK, anaPick, ctDone, rfs, prepd].forEach(obj => {
+      Object.keys(obj).forEach(k => delete obj[k]);
+    });
+    if (window.__mqWrSet) window.__mqWrSet({ 1: [], 2: [], 3: [] });
+    if (window.__mqRfvSet) window.__mqRfvSet({});
+
+    ["nm", "kl", "absen", "kes"].forEach(id => {
+      const el = $(id);
+      if (el) {
+        el.value = "";
+        el.classList.remove("bad");
+      }
+    });
+
+    $("I").value = 2;
+    $("n").value = 1000;
+    $("mu").value = 1;
+    $("r").value = 0.1;
+    $("pz").textContent = "❚❚ Jeda animasi";
+    $("emb").textContent = "Elektromagnet: HIDUP";
+    $("emb").className = "solid";
+    [...$("mets").children].forEach((c, i) => { c.className = i === 0 ? "on" : ""; });
+
+    document.querySelectorAll("#st2 [data-mt]").forEach(b => b.classList.toggle("on", b.dataset.mt === "0"));
+    document.querySelectorAll("#st2 .mp").forEach(p => p.classList.toggle("on", p.dataset.p === "0"));
+    [...$("p3t").children].forEach(c => c.classList.toggle("on", c.dataset.p3 === "0"));
+    p3show("0");
+
+    [...$("pred").children].forEach(c => { c.className = "opt"; });
+    $("predfb").textContent = "";
+    $("pnx").style.display = "none";
+
+    try { phSet(""); } catch (_) { PHOTO = ""; }
+
+    setMode(1, true);
+    update();
+    chRender();
+    hqRender();
+    renderInfo();
+    renderT();
+    renderMi();
+    renderTests();
+    rflRender("rfa", "ana");
+    rflRender("rfu", "uji");
+    renderQs();
+    renderSum();
+    renderStepper(0);
+    updBridge();
+    updateSyncUI("saved");
+  } finally {
+    window.__mqRestoring = false;
+  }
+}
+
+async function restorePhotoFromStorage(path) {
+  const client = getClient();
+  if (!client || !path || !currentUser) return;
+  try {
+    const { data, error } = await client.storage.from(PHOTO_BUCKET).download(path);
+    if (error || !data) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        window.__mqRestoring = true;
+        try { phSet(reader.result); } finally { window.__mqRestoring = false; }
+      }
+    };
+    reader.readAsDataURL(data);
+  } catch (e) {
+    console.warn("Gagal mengunduh foto dokumentasi:", e);
+  }
+}
+
+async function applyRestoredState(progressRow, profileRow) {
+  resetAppRuntimeState();
+  window.__mqRestoring = true;
+  try {
+    const st = (progressRow && progressRow.learning_state && typeof progressRow.learning_state === "object")
+      ? progressRow.learning_state
+      : {};
+    const hasExistingState = !!(st && st.version);
+
+    if (progressRow && (progressRow.updated_at || progressRow.last_activity_at)) {
+      lastSavedAt = progressRow.updated_at || progressRow.last_activity_at;
+    }
+
+    if (!hasExistingState) {
+      hasStartedLearning = false;
+      updateSyncUI("saved");
+      return;
+    }
+
+    hasStartedLearning = !!(st.meta && st.meta.has_started) || (progressRow.progress_percentage > 0) || (progressRow.current_stage > 1);
+
+    // Stage 1: Identitas
+    const s1 = st.stage1_identity || {};
+    $("nm").value = s1.full_name != null ? s1.full_name : "";
+    $("kl").value = s1.class_name != null ? s1.class_name : "";
+    $("absen").value = s1.student_number != null ? s1.student_number : "";
+
+    // Stage 2: Materi
+    const s2 = st.stage2_material || {};
+    mtSeen.clear();
+    (Array.isArray(s2.seen_tabs) && s2.seen_tabs.length ? s2.seen_tabs : ["0"]).forEach(t => mtSeen.add(String(t)));
+    const activeMt = s2.active_tab || "0";
+    document.querySelectorAll("#st2 [data-mt]").forEach(b => b.classList.toggle("on", b.dataset.mt === activeMt));
+    document.querySelectorAll("#st2 .mp").forEach(p => p.classList.toggle("on", p.dataset.p === activeMt));
+
+    // Stage 3: Simulasi
+    const s3 = st.stage3_simulation || {};
+    predPick = s3.pred_pick !== undefined ? s3.pred_pick : null;
+    [...$("pred").children].forEach((c, j) => {
+      c.className = "opt" + (predPick != null && j === predPick ? (j === 1 ? " ok" : " no") : "");
+    });
+    if (predPick != null) {
+      $("predfb").textContent = (predPick === 1 ? "Tepat. " : "Belum tepat. ") + "B = μ₀μr nI, jadi B sebanding dengan I. Buktikan dengan penggeser.";
+    }
+    $("pnx").style.display = predPick === 1 ? "" : "none";
+
+    qStep = s3.q_step || 0;
+    const p3Tab = s3.active_panel_tab || "0";
+    [...$("p3t").children].forEach(c => c.classList.toggle("on", c.dataset.p3 === p3Tab));
+    p3show(p3Tab);
+
+    chI = typeof s3.ch_i === "number" ? Math.max(0, Math.min(CH.length - 1, s3.ch_i)) : 0;
+    for (let i = 0; i < 4; i++) chDone[i] = !!(s3.ch_done && s3.ch_done[i]);
+    hqI = typeof s3.hq_i === "number" ? s3.hq_i : HQ.length;
+    hqRight = typeof s3.hq_right === "number" ? s3.hq_right : 0;
+    hqAns = !!s3.hq_ans;
+    simDone = s3.sim_done ? 1 : 0;
+
+    const sp = s3.sim_params || {};
+    mode = sp.mode === 2 ? 2 : 1;
+    dir = sp.dir === -1 ? -1 : 1;
+    paused = !!sp.paused;
+    $("pz").textContent = paused ? "▶ Lanjutkan animasi" : "❚❚ Jeda animasi";
+    if (sp.I != null) $("I").value = sp.I;
+    if (sp.n != null) $("n").value = sp.n;
+    if (sp.mu != null) $("mu").value = sp.mu;
+    if (sp.r != null) $("r").value = sp.r;
+    if (sp.prepd && typeof sp.prepd === "object") Object.assign(prepd, sp.prepd);
+
+    // Stage 4: Eksperimen
+    const s4 = st.stage4_experiment || {};
+    [1, 2, 3].forEach(k => {
+      const arr = s4.exps && Array.isArray(s4.exps[k]) ? s4.exps[k] : [];
+      exps[k].splice(0, exps[k].length, ...arr);
+    });
+    expAll = !!s4.exp_all;
+
+    // Stage 5: Analisis
+    const s5 = st.stage5_analysis || {};
+    Object.assign(anaPick, s5.ana_pick || {});
+    Object.assign(anaOK, s5.ana_ok || {});
+    anaSeen.clear();
+    (Array.isArray(s5.ana_seen) ? s5.ana_seen : []).forEach(k => anaSeen.add(+k));
+    if (window.__mqWrSet && s5.wrong_attempts) window.__mqWrSet(s5.wrong_attempts);
+    if (s5.reflections_ana && typeof s5.reflections_ana === "object") Object.assign(rfs, s5.reflections_ana);
+
+    // Stage 6: Uji Logam
+    const s6 = st.stage6_metal_test || {};
+    sm = typeof s6.selected_metal === "number" ? Math.max(0, Math.min(M.length - 1, s6.selected_metal)) : 0;
+    [...$("mets").children].forEach((c, i) => { c.className = i === sm ? "on" : ""; });
+    emOn = s6.em_on !== undefined ? !!s6.em_on : true;
+    $("emb").textContent = "Elektromagnet: " + (emOn ? "HIDUP" : "MATI");
+    $("emb").className = emOn ? "solid" : "";
+    tests.splice(0, tests.length, ...(Array.isArray(s6.tests) ? s6.tests : []));
+    Object.assign(ctDone, s6.ct_done || {});
+    ujiDone = s6.uji_done ? 1 : 0;
+    if (s6.reflections_uji && typeof s6.reflections_uji === "object") Object.assign(rfs, s6.reflections_uji);
+
+    if (window.__mqRfvSet) {
+      const nextRfv = {};
+      if (s5.rfv_ana != null) nextRfv.ana = s5.rfv_ana;
+      if (s6.rfv_uji != null) nextRfv.uji = s6.rfv_uji;
+      window.__mqRfvSet(nextRfv);
+    }
+
+    // Stage 7: Misi
+    const s7 = st.stage7_mission || {};
+    for (let i = 0; i < 10; i++) {
+      sel[i] = Array.isArray(s7.sel) && s7.sel[i] !== undefined ? s7.sel[i] : null;
+      snap[i] = Array.isArray(s7.snap) && s7.snap[i] !== undefined ? s7.snap[i] : null;
+    }
+    qi = typeof s7.last_question_index === "number" ? Math.max(0, Math.min(9, s7.last_question_index)) : 0;
+
+    // Stage 8: Kesimpulan & Foto
+    const s8 = st.stage8_final || {};
+    $("kes").value = s8.conclusion != null ? s8.conclusion : "";
+    photoStoragePath = s8.photo_storage_path || null;
+
+    // Stage Nav
+    const nav = st.stage_nav || {};
+    vis.clear();
+    (Array.isArray(nav.vis) && nav.vis.length ? nav.vis : [1]).forEach(x => vis.add(+x));
+    gw = nav.gw === 2 ? 2 : 1;
+    ex = (nav.ex >= 1 && nav.ex <= 3) ? nav.ex : 1;
+    maxOpen = Math.max(1, Math.min(8, nav.max_open || progressRow.max_open_stage || UNL()));
+    stage = Math.max(1, Math.min(8, nav.stage || progressRow.current_stage || 1));
+
+    // Re-render all UI cleanly
+    setMode(mode, true);
+    update();
+    chRender();
+    hqRender();
+    renderInfo();
+    renderT();
+    renderMi();
+    renderTests();
+    rflRender("rfa", "ana");
+    rflRender("rfu", "uji");
+    renderQs();
+    renderSum();
+    renderStepper(0);
+    updBridge();
+    updateSyncUI("saved");
+  } finally {
+    window.__mqRestoring = false;
+  }
+
+  if (photoStoragePath) {
+    restorePhotoFromStorage(photoStoragePath);
+  }
+}
+
+/* ---------- Autosave & Sinkronisasi Supabase ---------- */
+async function syncProgressToSupabase(forceImmediate) {
+  if (!currentUser) return false;
+  const client = getClient();
+  if (!client) {
+    updateSyncUI("error", "Supabase belum dikonfigurasi");
+    return false;
+  }
+
+  const payload = serializeLearningState();
+  writePendingLocal(currentUser.id, payload);
+
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    updateSyncUI("unsynced");
+    scheduleRetry();
+    return false;
+  }
+
+  if (syncInFlight) {
+    syncQueued = true;
+    return false;
+  }
+
+  syncInFlight = true;
+  updateSyncUI("saving");
+
+  try {
+    const { data, error } = await client
+      .from("learning_progress")
+      .upsert(
+        {
+          user_id: currentUser.id,
+          current_stage: payload.current_stage,
+          max_open_stage: payload.max_open_stage,
+          completed_stages: payload.completed_stages,
+          progress_percentage: payload.progress_percentage,
+          learning_state: payload.learning_state,
+          last_activity_at: payload.last_activity_at
+        },
+        { onConflict: "user_id" }
+      )
+      .select("updated_at,last_activity_at")
+      .single();
+
+    if (error) throw error;
+
+    isDirty = false;
+    clearPendingLocal(currentUser.id);
+    lastSavedAt = (data && (data.updated_at || data.last_activity_at)) || payload.last_activity_at;
+    updateSyncUI("saved");
+    if (currentView === "dashboard") renderDashboard();
+    return true;
+  } catch (err) {
+    console.warn("Autosave Supabase gagal:", err);
+    isDirty = true;
+    const isOffline = (typeof navigator !== "undefined" && navigator.onLine === false) ||
+      String((err && err.message) || err).toLowerCase().includes("fetch");
+    updateSyncUI(isOffline ? "unsynced" : "error", isOffline ? "" : "tersimpan lokal");
+    scheduleRetry();
+    return false;
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) {
+      syncQueued = false;
+      syncProgressToSupabase(true);
+    }
+  }
+}
+
+function scheduleRetry() {
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(() => {
+    if (currentUser && (isDirty || readPendingLocal(currentUser.id)) && (!navigator || navigator.onLine !== false)) {
+      syncProgressToSupabase(true);
+    }
+  }, 5000);
+}
+
+function markDirty(immediate) {
+  if (window.__mqRestoring || !currentUser) return;
+  hasStartedLearning = true;
+  isDirty = true;
+  const snapPayload = serializeLearningState();
+  writePendingLocal(currentUser.id, snapPayload);
+
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    updateSyncUI("unsynced");
+    scheduleRetry();
+    return;
+  }
+
+  updateSyncUI("unsynced");
+  clearTimeout(saveTimer);
+  if (immediate) {
+    syncProgressToSupabase(true);
+  } else {
+    saveTimer = setTimeout(() => {
+      syncProgressToSupabase(false);
+    }, AUTOSAVE_DEBOUNCE_MS);
+  }
+}
+
+/* ---------- Foto Dokumentasi ke Supabase Storage (Privat) ---------- */
+function dataUrlToBlob(dataUrl) {
+  const parts = dataUrl.split(",");
+  const mimeMatch = parts[0].match(/:(.*?);/);
+  const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+  const bin = atob(parts[1]);
+  const len = bin.length;
+  const arr = new Uint8Array(len);
+  for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+async function handlePhotoChanged(dataUrl) {
+  if (!currentUser) return;
+  const client = getClient();
+  if (!client) {
+    markDirty(true);
+    return;
+  }
+  const path = currentUser.id + "/documentation.jpg";
+  if (!dataUrl) {
+    if (photoStoragePath) {
+      try { await client.storage.from(PHOTO_BUCKET).remove([photoStoragePath]); } catch (_) {}
+    }
+    photoStoragePath = null;
+    markDirty(true);
+    return;
+  }
+  try {
+    const blob = dataUrlToBlob(dataUrl);
+    const { error } = await client.storage.from(PHOTO_BUCKET).upload(path, blob, {
+      upsert: true,
+      contentType: "image/jpeg"
+    });
+    if (!error) {
+      photoStoragePath = path;
+    } else {
+      console.warn("Storage upload error:", error.message);
+    }
+  } catch (e) {
+    console.warn("Gagal mengunggah foto ke Supabase Storage:", e);
+  }
+  markDirty(true);
+}
+
+/* ---------- Dashboard Rendering ---------- */
+function stageActivitySummary(k) {
+  if (k === 1) return idOk() ? ($("nm").value.trim() + " (" + $("kl").value.trim() + ")") : "Isi nama, kelas, dan nomor absen";
+  if (k === 2) return mtSeen.size + " dari 4 tab materi dibuka";
+  if (k === 3) {
+    const chCount = chDone.filter(Boolean).length;
+    return (predPick === 1 ? "Tebakan ✓" : "Tebakan belum") + " · " + chCount + "/4 tantangan";
+  }
+  if (k === 4) {
+    const tot = [1, 2, 3].reduce((a, j) => a + exps[j].length, 0);
+    return "Percobaan " + ex + "/3 · Total " + tot + "/15 data";
+  }
+  if (k === 5) {
+    const done = [1, 2, 3].filter(j => anaOK[j]).length;
+    return done + " dari 3 analisis pola selesai";
+  }
+  if (k === 6) {
+    const rDone = RF.uji.filter((_, i) => rfs["uji" + i] && rfs["uji" + i].ok).length;
+    return tests.length + " logam dicatat · Refleksi " + rDone + "/" + RF.uji.length;
+  }
+  if (k === 7) {
+    const ev = evalQs();
+    const ans = ev.filter(e => e.chosen != null).length;
+    return ans + "/10 soal · Nilai " + score(ev);
+  }
+  if (k === 8) {
+    const len = $("kes").value.trim().length;
+    return len >= 20 ? "Kesimpulan tertulis (" + len + " karakter)" : "Kesimpulan belum lengkap";
+  }
+  return "";
+}
+
+function renderDashboard() {
+  if (!currentUser) return;
+  const prof = currentProfile || {};
+  const fullName = prof.full_name || $("nm").value.trim() || currentUser.email || "Siswa";
+  const email = prof.email || currentUser.email || "-";
+  const className = prof.class_name || $("kl").value.trim() || "-";
+  const studentNo = prof.student_number || $("absen").value.trim() || "-";
+
+  $("dash-avatar").textContent = initialsOf(fullName, email);
+  $("dash-name").textContent = fullName;
+  $("dash-meta").textContent = "Kelas " + className + " · No. Absen " + studentNo;
+  $("info-name").textContent = fullName;
+  $("info-email").textContent = email;
+  $("info-class").textContent = className;
+  $("info-absen").textContent = studentNo;
+
+  const pct = prog();
+  const resumeStage = getResumableStage();
+  const unlocked = UNL();
+  const expTotal = [1, 2, 3].reduce((a, k) => a + Math.min(exps[k].length, TARGET), 0);
+  const testedUnique = M.filter(m => tests.some(t => t.name === m[0])).length;
+  const missionScore = score(evalQs());
+
+  $("dash-pct").textContent = pct + "% Selesai";
+  $("dash-stage-lbl").textContent = "Tahap " + resumeStage + " dari 8";
+  $("dash-prog-bar").style.width = pct + "%";
+  $("dash-stat-exp").textContent = expTotal + " / 15";
+  $("dash-stat-uji").textContent = testedUnique + " / 6";
+  $("dash-stat-score").textContent = missionScore + " / 100";
+
+  const hasProg = hasStartedLearning || pct > 0 || unlocked > 1;
+  $("dash-cta").textContent = hasProg ? "LANJUTKAN BELAJAR →" : "MULAI PEMBELAJARAN →";
+  $("dash-cta-sub").textContent = hasProg
+    ? "Lanjutkan pada Tahap " + resumeStage + ": " + STAGE_TITLES[resumeStage - 1]
+    : "Mulai dari Tahap 1: Identitas Siswa";
+
+  const grid = $("dash-stages-grid");
+  grid.innerHTML = STAGE_TITLES.map((title, idx) => {
+    const k = idx + 1;
+    const isDone = k < 8 ? !stMsg(k) : (unlocked === 8 && $("kes").value.trim().length >= 20);
+    const isCur = !isDone && (k === resumeStage || (k <= unlocked && hasProg));
+    const badgeCls = isDone ? "done" : isCur ? "cur" : "todo";
+    const badgeTxt = isDone ? "Selesai" : isCur ? "Sedang dikerjakan" : "Belum dimulai";
+    const cardCls = "mq-stage-card" + (isDone ? " is-done" : isCur ? " is-cur" : "");
+    const locked = k > unlocked;
+    return '<button type="button" class="' + cardCls + '" data-dash-st="' + k + '"' + (locked ? " disabled" : "") + '>' +
+      '<div class="mq-stage-top"><span class="mq-stage-num">TAHAP 0' + k + '</span><span class="mq-badge ' + badgeCls + '">' + badgeTxt + '</span></div>' +
+      '<div class="mq-stage-title">' + esc(title) + '</div>' +
+      '<div class="mq-stage-detail">' + esc(stageActivitySummary(k)) + '</div>' +
+      '</button>';
+  }).join("");
+
+  updateSyncUI(syncState);
+}
+
+function updateNavAuthUI() {
+  const loggedIn = !!currentUser;
+  $("nav-dash").hidden = !loggedIn;
+  $("nav-auth-btn").hidden = loggedIn;
+  $("nav-user-btn").hidden = !loggedIn;
+  if (loggedIn) {
+    const name = (currentProfile && currentProfile.full_name) || currentUser.email || "Siswa";
+    $("nav-avatar").textContent = initialsOf(name, currentUser.email);
+    $("nav-uname").textContent = name.split(" ")[0];
+  }
+}
+
+/* ---------- Load Profile & Progress on Login ---------- */
+async function ensureProfileAndProgress(user) {
+  const client = getClient();
+  const meta = (user && user.user_metadata) || {};
+
+  // 1. Fetch student_profiles
+  let profile = null;
+  const { data: profData, error: profErr } = await client
+    .from("student_profiles")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!profErr && profData) {
+    profile = profData;
+  } else {
+    const fallbackProfile = {
+      user_id: user.id,
+      full_name: meta.full_name || "",
+      email: user.email || "",
+      class_name: meta.class_name || "",
+      student_number: meta.student_number || ""
+    };
+    const { data: insProf } = await client
+      .from("student_profiles")
+      .upsert(fallbackProfile, { onConflict: "user_id" })
+      .select("*")
+      .single();
+    profile = insProf || fallbackProfile;
+  }
+  currentProfile = profile;
+
+  // 2. Fetch learning_progress
+  let progressRow = null;
+  const { data: progData, error: progErr } = await client
+    .from("learning_progress")
+    .select("*")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (!progErr && progData) {
+    progressRow = progData;
+  } else {
+    const initRow = {
+      user_id: user.id,
+      current_stage: 1,
+      max_open_stage: 1,
+      completed_stages: [],
+      progress_percentage: 0,
+      learning_state: {},
+      last_activity_at: new Date().toISOString()
+    };
+    const { data: insProg } = await client
+      .from("learning_progress")
+      .upsert(initRow, { onConflict: "user_id" })
+      .select("*")
+      .single();
+    progressRow = insProg || initRow;
+  }
+
+  // 3. Cek apakah ada perubahan lokal offline yang lebih baru khusus untuk user_id ini
+  const pending = readPendingLocal(user.id);
+  if (pending && pending.last_activity_at) {
+    const remoteTs = Date.parse(progressRow.last_activity_at || progressRow.updated_at || 0) || 0;
+    const localTs = Date.parse(pending.last_activity_at) || 0;
+    if (localTs > remoteTs) {
+      progressRow = Object.assign({}, progressRow, pending);
+      await applyRestoredState(progressRow, profile);
+      isDirty = true;
+      await syncProgressToSupabase(true);
+      return;
+    } else {
+      clearPendingLocal(user.id);
+    }
+  }
+
+  await applyRestoredState(progressRow, profile);
+}
+
+/* ---------- Auth View Switching ---------- */
+function switchAuthView(modeName) {
+  const views = {
+    login: "auth-login-view",
+    register: "auth-register-view",
+    forgot: "auth-forgot-view",
+    recovery: "auth-recovery-view"
+  };
+  Object.keys(views).forEach(k => {
+    const el = $(views[k]);
+    if (el) el.style.display = k === modeName ? "block" : "none";
+  });
+  $("mq-auth-wrap").classList.toggle("wide", modeName === "register");
+  ["login-msg", "reg-msg", "forgot-msg", "rec-msg"].forEach(id => setAlert(id, ""));
+}
+
+/* ---------- Override / Wrap show() dan go() ---------- */
+const _origShow = show;
+show = function(v) {
+  if ((v === "flow" || v === "dashboard") && !currentUser) {
+    v = "auth";
+    switchAuthView("login");
+    if (!window.__mqBooting) {
+      setAlert("login-msg", "Silakan masuk terlebih dahulu untuk mengakses pembelajaran.", "info");
+    }
+  }
+
+  if (v !== "flow") coachHide();
+  currentView = v;
+
+  ["hero", "about", "flow", "auth", "dashboard"].forEach(id => {
+    const el = $(id);
+    if (el) el.style.display = id === v ? "block" : "none";
+  });
+  $("fnav").style.display = v === "flow" ? "flex" : "none";
+
+  document.querySelectorAll("#nav [data-v]").forEach(b => {
+    b.classList.toggle("on", b.dataset.v === v);
+  });
+
+  window.scrollTo(0, 0);
+  $("toast").className = "";
+
+  if (v === "dashboard") {
+    renderDashboard();
+  } else if (v === "flow") {
+    prefillIdentityIfFresh();
+    go(stage);
+  }
+};
+
+function prefillIdentityIfFresh() {
+  if (!currentProfile || hasStartedLearning) return;
+  if ($("nm").value.trim() || $("kl").value.trim() || $("absen").value.trim()) return;
+  let filled = false;
+  if (currentProfile.full_name) {
+    $("nm").value = currentProfile.full_name;
+    filled = true;
+  }
+  if (currentProfile.class_name) {
+    $("kl").value = currentProfile.class_name;
+    filled = true;
+  }
+  if (currentProfile.student_number) {
+    $("absen").value = currentProfile.student_number;
+    filled = true;
+  }
+  if (filled && !window.__mqRestoring) {
+    renderRp();
+    renderStepper();
+  }
+}
+
+const _origGo = go;
+go = function(n, how) {
+  const prevStage = stage;
+  _origGo(n, how);
+  if (!window.__mqRestoring && currentUser) {
+    if (stage === 1) prefillIdentityIfFresh();
+    if (how || stage !== prevStage || !hasStartedLearning) {
+      markDirty(true);
+    }
+  }
+};
+
+/* ---------- Event Listeners Auth, Dashboard, Profil, & Autosave Hooks ---------- */
+function bindAuthEvents() {
+  $("auth-config-warn").classList.toggle("show", !isConfigured());
+
+  // Re-bind #nav [data-v] including #nav-dash
+  document.querySelectorAll("#nav [data-v]").forEach(b => {
+    b.onclick = () => show(b.dataset.v);
+  });
+
+  $("nav-auth-btn").onclick = () => {
+    switchAuthView("login");
+    show("auth");
+  };
+  $("nav-user-btn").onclick = () => show("dashboard");
+
+  // Password eye toggles (default hidden type="password")
+  document.querySelectorAll(".mq-eye-btn").forEach(btn => {
+    btn.onclick = () => {
+      const inp = $(btn.dataset.eye);
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    };
+  });
+
+  $("btn-to-register").onclick = () => switchAuthView("register");
+  $("btn-to-login").onclick = () => switchAuthView("login");
+  $("btn-to-forgot").onclick = () => switchAuthView("forgot");
+  $("btn-forgot-back").onclick = () => switchAuthView("login");
+
+  // LOGIN SUBMIT
+  $("login-form").onsubmit = async e => {
+    e.preventDefault();
+    setAlert("login-msg", "");
+    const email = $("login-email").value.trim();
+    const pass = $("login-password").value;
+
+    $("login-email").classList.toggle("bad", !EMAIL_RE.test(email));
+    $("login-password").classList.toggle("bad", !pass);
+
+    if (!EMAIL_RE.test(email)) {
+      setAlert("login-msg", "Masukkan format email yang valid.", "err");
+      $("login-email").focus();
+      return;
+    }
+    if (!pass || pass.length < 8) {
+      setAlert("login-msg", "Password wajib diisi (minimal 8 karakter).", "err");
+      $("login-password").focus();
+      return;
+    }
+
+    const client = getClient();
+    if (!client) {
+      setAlert("login-msg", "Konfigurasi Supabase belum diisi. Lengkapi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu.", "err");
+      return;
+    }
+
+    setBtnLoading("login-submit", true, "Masuk", "Memverifikasi akun...");
+    try {
+      const { data, error } = await client.auth.signInWithPassword({ email, password: pass });
+      if (error) throw error;
+      if (!data || !data.user) throw new Error("Sesi akun tidak ditemukan.");
+
+      setAlert("login-msg", "Login berhasil! Memuat profil dan progres belajarmu...", "ok");
+      currentUser = data.user;
+      await ensureProfileAndProgress(data.user);
+      updateNavAuthUI();
+      $("login-password").value = "";
+      show("dashboard");
+      toast("Selamat datang, " + ((currentProfile && currentProfile.full_name) || data.user.email) + "!", "ok");
+    } catch (err) {
+      setAlert("login-msg", friendlyAuthError(err), "err");
+    } finally {
+      setBtnLoading("login-submit", false, "Masuk");
+    }
+  };
+
+  // REGISTER SUBMIT
+  $("register-form").onsubmit = async e => {
+    e.preventDefault();
+    setAlert("reg-msg", "");
+    const fullName = $("reg-name").value.trim();
+    const email = $("reg-email").value.trim();
+    const className = $("reg-class").value.trim();
+    const studentNo = $("reg-absen").value.trim();
+    const pass = $("reg-password").value;
+    const pass2 = $("reg-password2").value;
+
+    $("reg-name").classList.toggle("bad", !fullName);
+    $("reg-email").classList.toggle("bad", !EMAIL_RE.test(email));
+    $("reg-class").classList.toggle("bad", !className);
+    $("reg-absen").classList.toggle("bad", !studentNo);
+    $("reg-password").classList.toggle("bad", pass.length < 8);
+    $("reg-password2").classList.toggle("bad", pass !== pass2 || !pass2);
+
+    if (!fullName || !email || !className || !studentNo || !pass || !pass2) {
+      setAlert("reg-msg", "Semua field wajib diisi lengkap.", "err");
+      return;
+    }
+    if (!EMAIL_RE.test(email)) {
+      setAlert("reg-msg", "Format email tidak valid. Contoh: siswa@sekolah.sch.id", "err");
+      $("reg-email").focus();
+      return;
+    }
+    if (pass.length < 8) {
+      setAlert("reg-msg", "Password minimal harus 8 karakter.", "err");
+      $("reg-password").focus();
+      return;
+    }
+    if (pass !== pass2) {
+      setAlert("reg-msg", "Konfirmasi password tidak cocok dengan password.", "err");
+      $("reg-password2").focus();
+      return;
+    }
+
+    const client = getClient();
+    if (!client) {
+      setAlert("reg-msg", "Konfigurasi Supabase belum diisi. Lengkapi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu.", "err");
+      return;
+    }
+
+    setBtnLoading("reg-submit", true, "Daftar Sekarang", "Mendaftarkan akun...");
+    try {
+      const { data, error } = await client.auth.signUp({
+        email,
+        password: pass,
+        options: {
+          emailRedirectTo: window.location.href.split("#")[0],
+          data: {
+            full_name: fullName,
+            class_name: className,
+            student_number: studentNo
+          }
+        }
+      });
+      if (error) throw error;
+
+      // Supabase returns identities: [] when email already exists and confirmation is enabled
+      if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setAlert("reg-msg", "Email ini sudah terdaftar pada akun lain. Gunakan email berbeda atau masuk.", "err");
+        return;
+      }
+
+      $("reg-password").value = "";
+      $("reg-password2").value = "";
+
+      if (data && data.session && data.user) {
+        currentUser = data.user;
+        await client.from("student_profiles").upsert({
+          user_id: data.user.id,
+          full_name: fullName,
+          email: email,
+          class_name: className,
+          student_number: studentNo
+        }, { onConflict: "user_id" });
+        await ensureProfileAndProgress(data.user);
+        updateNavAuthUI();
+        show("dashboard");
+        toast("Pendaftaran berhasil! Selamat datang di MagnetoQuest.", "ok");
+      } else {
+        setAlert("reg-msg", "Pendaftaran berhasil! Silakan cek kotak masuk (atau folder spam) emailmu untuk verifikasi sebelum masuk.", "ok");
+        $("register-form").reset();
+      }
+    } catch (err) {
+      setAlert("reg-msg", friendlyAuthError(err), "err");
+    } finally {
+      setBtnLoading("reg-submit", false, "Daftar Sekarang");
+    }
+  };
+
+  // FORGOT PASSWORD SUBMIT
+  $("forgot-form").onsubmit = async e => {
+    e.preventDefault();
+    setAlert("forgot-msg", "");
+    const email = $("forgot-email").value.trim();
+    if (!EMAIL_RE.test(email)) {
+      setAlert("forgot-msg", "Masukkan alamat email yang valid.", "err");
+      return;
+    }
+    const client = getClient();
+    if (!client) {
+      setAlert("forgot-msg", "Konfigurasi Supabase belum diisi.", "err");
+      return;
+    }
+    setBtnLoading("forgot-submit", true, "Kirim Tautan Reset Password", "Mengirim email...");
+    try {
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.href.split("#")[0]
+      });
+      if (error) throw error;
+      setAlert("forgot-msg", "Tautan reset password telah dikirim ke " + email + ". Cek kotak masuk atau folder spam.", "ok");
+    } catch (err) {
+      setAlert("forgot-msg", friendlyAuthError(err), "err");
+    } finally {
+      setBtnLoading("forgot-submit", false, "Kirim Tautan Reset Password");
+    }
+  };
+
+  // RECOVERY NEW PASSWORD SUBMIT
+  $("recovery-form").onsubmit = async e => {
+    e.preventDefault();
+    setAlert("rec-msg", "");
+    const p1 = $("rec-password").value;
+    const p2 = $("rec-password2").value;
+    if (p1.length < 8) {
+      setAlert("rec-msg", "Password baru minimal 8 karakter.", "err");
+      return;
+    }
+    if (p1 !== p2) {
+      setAlert("rec-msg", "Konfirmasi password baru tidak sama.", "err");
+      return;
+    }
+    const client = getClient();
+    if (!client) return;
+    setBtnLoading("rec-submit", true, "Simpan Password Baru", "Menyimpan...");
+    try {
+      const { error } = await client.auth.updateUser({ password: p1 });
+      if (error) throw error;
+      $("rec-password").value = "";
+      $("rec-password2").value = "";
+      toast("Password berhasil diperbarui!", "ok");
+      const { data } = await client.auth.getUser();
+      if (data && data.user) {
+        currentUser = data.user;
+        await ensureProfileAndProgress(data.user);
+        updateNavAuthUI();
+        show("dashboard");
+      } else {
+        switchAuthView("login");
+      }
+    } catch (err) {
+      setAlert("rec-msg", friendlyAuthError(err), "err");
+    } finally {
+      setBtnLoading("rec-submit", false, "Simpan Password Baru");
+    }
+  };
+
+  // DASHBOARD ACTIONS
+  $("dash-cta").onclick = () => {
+    if (!currentUser) return show("auth");
+    const target = getResumableStage();
+    stage = target;
+    show("flow");
+  };
+
+  $("dash-stages-grid").onclick = e => {
+    const btn = e.target.closest("[data-dash-st]");
+    if (!btn || btn.disabled) return;
+    stage = +btn.dataset.dashSt;
+    show("flow");
+  };
+
+  $("mq-back-dash").onclick = async () => {
+    if (isDirty) await syncProgressToSupabase(true);
+    show("dashboard");
+  };
+
+  $("mq-save-now").onclick = () => syncProgressToSupabase(true);
+  $("dash-save-now").onclick = () => syncProgressToSupabase(true);
+
+  // LOGOUT
+  $("dash-logout-btn").onclick = async () => {
+    if (isDirty && (!navigator || navigator.onLine !== false)) {
+      await syncProgressToSupabase(true);
+    }
+    const client = getClient();
+    if (client) {
+      try { await client.auth.signOut(); } catch (_) {}
+    }
+    currentUser = null;
+    currentProfile = null;
+    resetAppRuntimeState();
+    updateNavAuthUI();
+    switchAuthView("login");
+    show("auth");
+    toast("Kamu sudah keluar. Progres belajarmu tetap tersimpan aman.", "info");
+  };
+
+  // PROFILE MODAL & RESET PROGRESS
+  $("dash-profile-btn").onclick = () => {
+    const p = currentProfile || {};
+    $("prof-name").value = p.full_name || "";
+    $("prof-email").value = p.email || (currentUser && currentUser.email) || "";
+    $("prof-class").value = p.class_name || "";
+    $("prof-absen").value = p.student_number || "";
+    $("reset-confirm-box").hidden = true;
+    $("btn-reset-arm").hidden = false;
+    setAlert("prof-msg", "");
+    $("mq-profile-modal").hidden = false;
+  };
+  $("mq-prof-close").onclick = () => { $("mq-profile-modal").hidden = true; };
+  $("mq-profile-modal").onclick = e => {
+    if (e.target === $("mq-profile-modal")) $("mq-profile-modal").hidden = true;
+  };
+
+  $("mq-prof-form").onsubmit = async e => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const fullName = $("prof-name").value.trim();
+    const className = $("prof-class").value.trim();
+    const studentNo = $("prof-absen").value.trim();
+    if (!fullName || !className || !studentNo) {
+      setAlert("prof-msg", "Nama, kelas, dan nomor absen wajib diisi.", "err");
+      return;
+    }
+    const client = getClient();
+    if (!client) return;
+    setBtnLoading("prof-save-btn", true, "Simpan Perubahan Profil", "Menyimpan...");
+    try {
+      const { data, error } = await client
+        .from("student_profiles")
+        .upsert({
+          user_id: currentUser.id,
+          full_name: fullName,
+          email: currentUser.email || "",
+          class_name: className,
+          student_number: studentNo
+        }, { onConflict: "user_id" })
+        .select("*")
+        .single();
+      if (error) throw error;
+      currentProfile = data;
+      updateNavAuthUI();
+      renderDashboard();
+      setAlert("prof-msg", "Profil berhasil diperbarui.", "ok");
+    } catch (err) {
+      setAlert("prof-msg", friendlyAuthError(err), "err");
+    } finally {
+      setBtnLoading("prof-save-btn", false, "Simpan Perubahan Profil");
+    }
+  };
+
+  $("btn-reset-arm").onclick = () => {
+    $("btn-reset-arm").hidden = true;
+    $("reset-confirm-box").hidden = false;
+  };
+  $("btn-reset-cancel").onclick = () => {
+    $("reset-confirm-box").hidden = true;
+    $("btn-reset-arm").hidden = false;
+  };
+  $("btn-reset-confirm").onclick = async () => {
+    if (!currentUser) return;
+    const client = getClient();
+    if (!client) return;
+    setBtnLoading("btn-reset-confirm", true, "Ya, Reset Semua Progres", "Mereset...");
+    try {
+      if (photoStoragePath) {
+        try { await client.storage.from(PHOTO_BUCKET).remove([photoStoragePath]); } catch (_) {}
+      }
+      resetAppRuntimeState();
+      clearPendingLocal(currentUser.id);
+      const nowIso = new Date().toISOString();
+      const { error } = await client
+        .from("learning_progress")
+        .upsert({
+          user_id: currentUser.id,
+          current_stage: 1,
+          max_open_stage: 1,
+          completed_stages: [],
+          progress_percentage: 0,
+          learning_state: {},
+          last_activity_at: nowIso
+        }, { onConflict: "user_id" });
+      if (error) throw error;
+      lastSavedAt = nowIso;
+      updateSyncUI("saved");
+      renderDashboard();
+      $("mq-profile-modal").hidden = true;
+      toast("Progres pembelajaran telah direset ke awal.", "info");
+    } catch (err) {
+      setAlert("prof-msg", "Gagal mereset progres: " + friendlyAuthError(err), "err");
+    } finally {
+      setBtnLoading("btn-reset-confirm", false, "Ya, Reset Semua Progres");
+    }
+  };
+
+  // Override #go button on Hero
+  $("go").onclick = () => {
+    ac();
+    sfx("start");
+    if (!currentUser) {
+      switchAuthView("login");
+      show("auth");
+      setAlert("login-msg", "Masuk atau daftar akun siswa terlebih dahulu untuk mulai belajar.", "info");
+      return;
+    }
+    stage = getResumableStage();
+    show("flow");
+  };
+}
+
+function bindAutosaveHooks() {
+  // Wrap phSet untuk unggah/hapus foto ke Supabase Storage
+  const _origPhSet = phSet;
+  phSet = function(u) {
+    _origPhSet(u);
+    if (!window.__mqRestoring) {
+      handlePhotoChanged(u);
+    }
+  };
+
+  // Debounced autosave untuk input teks (Identitas & Kesimpulan)
+  ["nm", "kl", "absen", "kes"].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("input", () => markDirty(false));
+  });
+
+  // Debounced autosave untuk kontrol simulasi & uji logam
+  ["I", "n", "r", "mu", "I2", "n2", "mu2"].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("input", () => markDirty(false));
+    if (el) el.addEventListener("change", () => markDirty(false));
+  });
+
+  // Immediate autosave pada aksi-aksi penting pembelajaran
+  const _origOnData = onData;
+  onData = function() {
+    _origOnData();
+    if (!window.__mqRestoring) markDirty(true);
+  };
+
+  // Wrap selectEx untuk simpan perpindahan percobaan
+  const _origSelectEx = selectEx;
+  selectEx = function(k) {
+    _origSelectEx(k);
+    if (!window.__mqRestoring && currentUser) markDirty(true);
+  };
+
+  // Wrap rflRender untuk menangkap perubahan refleksi (ana / uji) & posisi soal rfv
+  let rfsSnapshot = JSON.stringify({ rfs, rfv: window.__mqRfvGet ? window.__mqRfvGet() : {} });
+  const _origRflRender = rflRender;
+  rflRender = function(id, key) {
+    _origRflRender(id, key);
+    const snapObj = { rfs, rfv: window.__mqRfvGet ? window.__mqRfvGet() : {} };
+    if (!window.__mqRestoring) {
+      const nextSnap = JSON.stringify(snapObj);
+      if (nextSnap !== rfsSnapshot) {
+        rfsSnapshot = nextSnap;
+        markDirty(true);
+      }
+    } else {
+      rfsSnapshot = JSON.stringify(snapObj);
+    }
+  };
+
+  // Tangkap klik tombol penting yang mengubah state tanpa melalui onData()
+  document.addEventListener("click", e => {
+    if (window.__mqRestoring || !currentUser) return;
+    if (e.target.closest("[data-mt], #pred button, #chd, #hqo button, #hqn, #ro button, #qs button, #exc button, #exc3 button, #gtog button, #dir, #m1, #m2, #pz, #emb, #mets button, #p3t button, #chn button")) {
+      setTimeout(() => markDirty(true), 20);
+    }
+  });
+
+  // Sinkronisasi otomatis saat koneksi kembali online
+  window.addEventListener("online", () => {
+    if (currentUser && (isDirty || readPendingLocal(currentUser.id))) {
+      toast("Koneksi internet kembali tersambung. Menyinkronkan progres...", "info");
+      syncProgressToSupabase(true);
+    }
+  });
+  window.addEventListener("offline", () => {
+    if (currentUser) {
+      updateSyncUI("unsynced");
+      toast("Koneksi internet terputus. Perubahan disimpan sementara di perangkat ini.", "warn");
+    }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (currentUser && isDirty) {
+      writePendingLocal(currentUser.id, serializeLearningState());
+    }
+  });
+}
+
+/* ---------- Dukungan Bahasa (ID / EN) untuk Auth & Dashboard ---------- */
+Object.assign(I18N, {
+  "Masuk": "Sign in",
+  "Daftar": "Register",
+  "Keluar": "Sign out",
+  "Masuk ke Akun Siswa": "Sign in to Student Account",
+  "Daftar Akun Siswa": "Register Student Account",
+  "Lupa password?": "Forgot password?",
+  "Belum punya akun?": "Don't have an account?",
+  "Sudah punya akun?": "Already have an account?",
+  "Konfirmasi password": "Confirm password",
+  "Nama lengkap": "Full name",
+  "Selamat datang di MagnetoQuest": "Welcome to MagnetoQuest",
+  "Perjalanan Belajarmu": "Your Learning Journey",
+  "Informasi Siswa": "Student Information",
+  "Status Pembelajaran (8 Tahap)": "Learning Status (8 Stages)",
+  "Simpan Progres": "Save Progress",
+  "Tersimpan": "Saved",
+  "Menyimpan...": "Saving...",
+  "Gagal menyimpan": "Save failed",
+  "Belum tersinkronisasi": "Not synced yet",
+  "Selesai": "Completed",
+  "Sedang dikerjakan": "In progress",
+  "Belum dimulai": "Not started",
+  "Profil & Pengaturan": "Profile & Settings"
+});
+
+/* ---------- Inisialisasi Sesi saat Halaman Dibuka ---------- */
+async function initApp() {
+  window.__mqBooting = true;
+  bindAuthEvents();
+  bindAutosaveHooks();
+
+  const client = getClient();
+  if (!client) {
+    $("auth-boot-msg").className = "mq-alert";
+    switchAuthView("login");
+    show("auth");
+    window.__mqBooting = false;
+    return;
+  }
+
+  $("auth-boot-msg").className = "mq-alert show info";
+  show("auth");
+
+  try {
+    client.auth.onAuthStateChange(async (event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        currentUser = session ? session.user : null;
+        switchAuthView("recovery");
+        show("auth");
+        return;
+      }
+      if (event === "SIGNED_OUT") {
+        currentUser = null;
+        currentProfile = null;
+        resetAppRuntimeState();
+        updateNavAuthUI();
+        return;
+      }
+      if (event === "TOKEN_REFRESHED" && session && session.user) {
+        currentUser = session.user;
+      }
+    });
+
+    const { data: { session }, error } = await client.auth.getSession();
+    $("auth-boot-msg").className = "mq-alert";
+
+    if (!error && session && session.user) {
+      // Cek hash recovery URL
+      if (window.location.hash && window.location.hash.includes("type=recovery")) {
+        currentUser = session.user;
+        switchAuthView("recovery");
+        show("auth");
+      } else {
+        currentUser = session.user;
+        await ensureProfileAndProgress(session.user);
+        updateNavAuthUI();
+        show("dashboard");
+      }
+    } else {
+      currentUser = null;
+      currentProfile = null;
+      updateNavAuthUI();
+      switchAuthView("login");
+      show("auth");
+    }
+  } catch (err) {
+    $("auth-boot-msg").className = "mq-alert";
+    switchAuthView("login");
+    show("auth");
+    console.warn("Session init error:", err);
+  } finally {
+    window.__mqBooting = false;
+  }
+}
+
+// Ekspos API aman untuk debugging/pengujian terstruktur
+window.MQAuthProgress = {
+  getConfig: () => ({ ...SUPABASE_CONFIG, configured: isConfigured() }),
+  serializeState: serializeLearningState,
+  syncNow: () => syncProgressToSupabase(true),
+  getSyncState: () => ({ syncState, isDirty, lastSavedAt, userId: currentUser ? currentUser.id : null }),
+  getCurrentUser: () => currentUser,
+  getCurrentProfile: () => currentProfile
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
 })();
 </script>
 </body></html>
