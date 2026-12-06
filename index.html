@@ -4377,17 +4377,22 @@ async function ensureProfileAndProgress(user) {
       class_name: meta.class_name || "",
       student_number: meta.student_number || ""
     };
-    const { data: insProf } = await client
-      .from("student_profiles")
-      .upsert(fallbackProfile, { onConflict: "user_id" })
-      .select("*")
-      .single();
-    profile = insProf || fallbackProfile;
+    if (!profErr) {
+      const { data: insProf } = await client
+        .from("student_profiles")
+        .upsert(fallbackProfile, { onConflict: "user_id" })
+        .select("*")
+        .single();
+      profile = insProf || fallbackProfile;
+    } else {
+      profile = fallbackProfile;
+    }
   }
   currentProfile = profile;
 
   // 2. Fetch learning_progress
   let progressRow = null;
+  let loadProgError = null;
   const { data: progData, error: progErr } = await client
     .from("learning_progress")
     .select("*")
@@ -4406,18 +4411,27 @@ async function ensureProfileAndProgress(user) {
       learning_state: {},
       last_activity_at: new Date().toISOString()
     };
-    const { data: insProg } = await client
-      .from("learning_progress")
-      .upsert(initRow, { onConflict: "user_id" })
-      .select("*")
-      .single();
-    progressRow = insProg || initRow;
+    if (!progErr) {
+      const { data: insProg, error: insErr } = await client
+        .from("learning_progress")
+        .upsert(initRow, { onConflict: "user_id" })
+        .select("*")
+        .single();
+      if (insErr) loadProgError = insErr;
+      progressRow = insProg || initRow;
+    } else {
+      loadProgError = progErr;
+      progressRow = initRow;
+    }
   }
 
   // 3. Cek apakah ada perubahan lokal offline yang lebih baru khusus untuk user_id ini
+  const hasRemoteProgress = !!(!progErr && (progData || (progressRow && progressRow.id)));
   const pending = readPendingLocal(user.id);
   if (pending && pending.last_activity_at) {
-    const remoteTs = Date.parse(progressRow.last_activity_at || progressRow.updated_at || 0) || 0;
+    const remoteTs = hasRemoteProgress
+      ? (Date.parse(progressRow.last_activity_at || progressRow.updated_at || 0) || 0)
+      : 0;
     const localTs = Date.parse(pending.last_activity_at) || 0;
     if (localTs > remoteTs) {
       progressRow = Object.assign({}, progressRow, pending);
@@ -4425,12 +4439,16 @@ async function ensureProfileAndProgress(user) {
       isDirty = true;
       await syncProgressToSupabase(true);
       return;
-    } else {
+    } else if (!loadProgError) {
       clearPendingLocal(user.id);
     }
   }
 
   await applyRestoredState(progressRow, profile);
+  if (loadProgError) {
+    console.warn("Gagal memuat progres dari Supabase:", loadProgError);
+    updateSyncUI("error", loadProgError.message || "Gagal memuat progres");
+  }
 }
 
 /* ---------- Auth View Switching ---------- */
@@ -4984,9 +5002,17 @@ function bindAutosaveHooks() {
     }
   });
 
-  window.addEventListener("beforeunload", () => {
+  const flushLocalPending = () => {
     if (currentUser && isDirty) {
       writePendingLocal(currentUser.id, serializeLearningState());
+    }
+  };
+  window.addEventListener("beforeunload", flushLocalPending);
+  window.addEventListener("pagehide", flushLocalPending);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && currentUser && isDirty) {
+      flushLocalPending();
+      syncProgressToSupabase(true);
     }
   });
 }

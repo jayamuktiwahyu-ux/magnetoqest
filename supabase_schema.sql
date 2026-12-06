@@ -185,6 +185,11 @@ CREATE POLICY "learning_progress_update_own"
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+-- Hak akses tabel untuk pengguna yang sudah login (authenticated)
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.student_profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.learning_progress TO authenticated;
+
 -- ----------------------------------------------------------------------------
 -- 6. SUPABASE STORAGE (PRIVAT) UNTUK FOTO DOKUMENTASI SISWA
 -- ----------------------------------------------------------------------------
