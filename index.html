@@ -1258,10 +1258,11 @@ details.guide,details.ws{border:1px solid var(--bd);border-radius:var(--rs);padd
 #dlp,#pr1,#cp{margin:0 var(--s1) var(--s1) 0}
 /* tentang */
 #about .wrap{max-width:var(--W);padding:calc(var(--navh) + var(--s5)) var(--s3) var(--s5)}
-.ab{grid-template-columns:240px minmax(0,1fr);gap:var(--s5);align-items:start}
+.ab{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);align-items:start}
+@media (min-width:900px){.ab{grid-template-columns:clamp(210px,19vw,260px) minmax(0,1fr);gap:var(--s5)}}
 .abn{position:sticky;top:calc(var(--navh) + var(--s3));gap:4px}.abn button{border:0;min-height:40px;padding:10px 14px;border-radius:10px;color:var(--mu);font-size:14px;font-weight:500;text-align:left}
 .abn button.on{background:var(--soft);color:var(--ac);font-weight:600}
-.abc{max-height:none!important;overflow:visible!important;padding:0}.abp.on{animation:mqIn .3s ease both}.abp h2{font-size:26px;margin-bottom:var(--s2)}.abp p{max-width:720px;line-height:1.75}
+.abc{max-height:none!important;overflow:visible!important;padding:0;min-width:0}.abp.on{animation:mqIn .3s ease both}.abp h2{font-size:26px;margin-bottom:var(--s2)}.abp p{max-width:70ch;line-height:1.75;text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s2);margin:var(--s3) 0}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:var(--s3);box-shadow:none}.card h3{margin-bottom:var(--s1);font-size:16px}.card p{font-size:14.5px;margin:0;color:var(--mu)}
 .kv td:first-child,.cmp td:first-child{font-weight:600;white-space:nowrap}.kv,.cmp{margin:var(--s2) 0 var(--s3)}
@@ -1272,25 +1273,33 @@ details.guide,details.ws{border:1px solid var(--bd);border-radius:var(--rs);padd
 @media (max-width:899px){
 #flow .cols,#st3 .cols,#st4 .cols,#st8 .cols{grid-template-columns:minmax(0,1fr);gap:0}
 #flow .mp[data-p="1"].on,#flow .mp[data-p="2"].on{grid-template-columns:minmax(0,1fr)}
-#st8 .rcol{position:static}.ab{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
-.abn{position:sticky;top:var(--navh);z-index:3;flex-direction:row;overflow-x:auto;background:var(--bg);padding:var(--s1) 0;scrollbar-width:none}.abn button{white-space:nowrap;flex:none;background:var(--card);border:1px solid var(--bd)}
+#st8 .rcol{position:static}
+#about .wrap{padding:calc(var(--navh) + 18px) var(--s2) 48px}
+.ab{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+.abn{position:sticky;top:var(--navh);z-index:3;flex-direction:row;gap:8px;overflow-x:auto;background:var(--bg);padding:10px 0;margin:0 0 4px;border-bottom:1px solid var(--bd);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.abn::-webkit-scrollbar{display:none}
+.abn button{white-space:nowrap;flex:none;background:var(--card);border:1px solid var(--bd);padding:8px 14px;min-height:40px}
+.abn button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.abp h2{font-size:21px;margin-bottom:10px}
+.abp p,.abp li{font-size:15px;line-height:1.7}
 #flow .wrap{padding:calc(var(--navh) + var(--stepH) + var(--s3)) var(--s2) 120px!important}
 #fprev{left:var(--s2)}#fnext{right:var(--s2)}.row label{width:100%}
 .hero{padding-top:calc(var(--navh) + var(--s3));padding-bottom:max(84px,calc(var(--cw)*1.5 + 24px))}
 #nav .ni [data-v="hero"]{font-size:14px!important;padding:8px 12px!important}#nav .ni [data-v="hero"]::before{content:none!important}
 }
 @media (max-width:640px){
-:root{--navh:104px;--stepH:56px}
-#nav{flex-wrap:wrap;align-content:center;row-gap:4px;padding:6px var(--s2) 0}#nav::before{content:"";order:6;flex-basis:100%;height:0}
-#nav .nl span{width:28px;height:28px}#nav .nbrand{font-size:16px;margin-right:auto}
-#nav #tmt{display:none}#nav #tm,#nav #th,#nav #lg{padding:0 10px}#nav #th{font-size:0}#nav #th::before{content:"◐";font-size:18px}
-#nav .ni{order:7;margin-left:0}#nav #ab{order:8;margin-right:0}
-#nav .ni button,#nav #ab{padding:6px 12px!important}
+:root{--navh:96px;--stepH:56px}
+#nav{height:auto;min-height:var(--navh);flex-wrap:wrap;align-content:center;row-gap:6px;column-gap:4px;padding:6px 12px 8px}#nav::before{content:"";order:7;flex-basis:100%;height:0}
+#nav .nl{gap:4px}#nav .nl span{width:26px;height:26px}#nav .nbrand{padding:0 4px;font-size:15px;margin-right:auto}
+#nav #tmt{display:none}#nav #tm{order:3;margin-left:auto;width:36px;padding:0!important;justify-content:center}#nav #sv{order:4;width:36px;padding:0!important;justify-content:center}#nav #th{order:5;width:36px;padding:0!important;justify-content:center;font-size:0}#nav #lg{order:6;margin-left:0!important;padding:0 8px!important;font-size:12px}
+#nav .ni{order:8;margin-left:0;gap:2px;flex-wrap:nowrap}#nav #ab{order:9;margin-right:0}
+#nav .ni [data-v="flow"]{display:inline-flex!important}
+#nav .ni button,#nav #ab{padding:6px 9px!important;min-height:36px;font-size:13px!important}
 #stbar{padding:0 var(--s2);justify-content:center}#stbar #stl2 li::after{width:6px;margin:0 2px}
 #stbar .pill,#stbar #stl2 .pill:not(.cur){width:28px;height:28px}#stbar .pill.cur{padding:0 4px;gap:0}#stbar .pill.cur .sl{display:none}
 .box,#flow .box{padding:var(--s2)}#st1 .idf{padding:var(--s3)}.tabs button{padding:8px 12px}
 #fprev,#fnext{padding:0 var(--s2)!important;font-size:14px!important}
-.grid3{grid-template-columns:1fr}table{font-size:13.5px}.kv,.cmp{display:block;overflow-x:auto}
+.grid3{grid-template-columns:1fr}table{font-size:13.5px}.kv,.cmp{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.kv td:first-child,.cmp td:first-child{white-space:normal;min-width:105px}
 }
 @media (prefers-reduced-motion:reduce){#flow .st.on,.abp.on{animation:none}*{transition:none!important}}
 /* ---------- perataan sisa gaya lama (hapus kartu bertumpuk) ---------- */
@@ -1312,25 +1321,16 @@ html{scroll-padding-top:calc(var(--navh) + var(--stepH) + 16px)}
 #flow #st1 .hd,#flow #st1 .bridge,#flow #st1 .idf{margin-left:0!important;margin-right:auto!important}
 #about .abp,#about .abc{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
 #about .abp h2{margin-top:0}
-@media (max-width:640px){
-#nav #th{font-size:0}#nav #th::before{content:"";display:block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);font-size:0}
-#nav #tm{order:3;margin-left:auto}#nav #sv{order:4}#nav #th{order:5}#nav #lg{order:6}#nav::before{order:7}#nav .ni{order:8}#nav #ab{order:9}
-#nav .nbrand{margin-right:0;font-size:15px}
-}
-@media (max-width:640px){
-#nav{column-gap:4px}#nav .ni [data-v="flow"]{display:inline-flex!important}
-#nav .nl{gap:4px}#nav .nl span{width:26px;height:26px}#nav .nbrand{padding:0 2px;font-size:14px}
-#nav #tm,#nav #sv,#nav #th{width:36px;padding:0!important;justify-content:center}#nav #lg{padding:0 8px!important;font-size:12px}
-#nav .ni button,#nav #ab{min-height:36px}
-}
-@media (max-width:1100px){
+@media (min-width:641px) and (max-width:1100px){
 #nav{padding:0 var(--s2)}#nav #tmt{display:none}
 #nav #th{font-size:0;width:40px;padding:0;justify-content:center}
 #nav #th::before{content:"";display:block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 #nav #tm{width:40px;padding:0;justify-content:center}
 #nav .ni button,#nav #ab{padding:8px 12px}
 }
-@media (max-width:640px){#nav #lg{order:10;margin-left:auto}#nav #tm{margin-left:auto}#nav{padding-top:4px;padding-bottom:4px}}
+@media (max-width:640px){
+#nav #th::before{content:"";display:block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);font-size:0}
+}
 /* ---------- tampilan dinamis mengikuti ukuran layar ---------- */
 :root{--W:clamp(320px,92vw,1360px);--s3:clamp(16px,2vw,24px);--s4:clamp(20px,2.6vw,32px);--s5:clamp(28px,3.6vw,48px)}
 body{font-size:clamp(15px,.35vw + 13.8px,17px)}
@@ -1344,7 +1344,7 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 #mqcast{right:max(var(--s3),calc(50% - var(--W)/2 + var(--s3)))}
 #flow .cols{gap:clamp(16px,2.4vw,40px)}
 .grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(200px,20vw,280px)),1fr))}
-.ab{grid-template-columns:clamp(190px,18vw,260px) minmax(0,1fr)}
+@media (min-width:900px){.ab{grid-template-columns:clamp(210px,19vw,260px) minmax(0,1fr)}}
 /* foto di beranda diperkecil dan ikut lebar layar */
 #hero{--cw:clamp(170px,calc(22vw + 20px),340px)}
 #hero #mqcast{--cw:clamp(170px,calc(22vw + 20px),340px)}
@@ -1412,6 +1412,13 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   font-size: 11px;
   font-weight: 700;
   flex-shrink: 0;
+  overflow: hidden;
+}
+#nav-avatar img, .mq-dash-avatar img, .mq-prof-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 #nav-uname {
   max-width: 120px;
@@ -1647,9 +1654,19 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   align-items: center;
   gap: 16px;
 }
+.mq-dash-avatar-btn {
+  position: relative;
+  padding: 0 !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+}
 .mq-dash-avatar {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--ac), #3b82f6);
   color: #fff;
@@ -1657,8 +1674,53 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   place-items: center;
   font-size: 20px;
   font-weight: 800;
-  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--bd);
 }
+.mq-avatar-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1.5px solid var(--bd);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.mq-prof-avatar-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid var(--bd);
+  margin-bottom: 16px;
+}
+.mq-prof-avatar-preview {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ac), #3b82f6);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--card);
+}
+.mq-prof-avatar-actions { min-width: 0; flex: 1; }
+.mq-prof-avatar-title { font-size: 13.5px; font-weight: 700; color: var(--tx); margin-bottom: 6px; }
+.mq-prof-avatar-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.mq-prof-avatar-btns button { min-height: 34px !important; padding: 5px 12px !important; font-size: 13px !important; border-radius: 8px !important; }
+.mq-prof-avatar-hint { font-size: 12px; color: var(--mu); line-height: 1.4; }
 .mq-dash-greet {
   font-size: 13px;
   font-weight: 600;
@@ -1978,7 +2040,13 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   .mq-stats-row { grid-template-columns: 1fr; }
   .mq-stages-grid { grid-template-columns: 1fr; }
   .mq-auth-card { padding: 20px; }
-  #nav #nav-auth-btn, #nav #nav-user-btn { order: 11; min-height: 34px; padding: 4px 10px; font-size: 12px; }
+  #dashboard { padding: calc(var(--navh) + 18px) var(--s2) 56px; }
+  .mq-dash-header { padding: 18px; }
+  .mq-dash-actions { width: 100%; justify-content: flex-start; }
+  .mq-dash-card { padding: 18px; }
+  .mq-prof-avatar-box { flex-direction: column; align-items: flex-start; }
+  #mq-save-bar { padding: 10px 12px; }
+  #nav #nav-auth-btn, #nav #nav-user-btn { order: 10; margin-left: auto; min-height: 34px; padding: 4px 10px; font-size: 12px; }
   #nav #nav-uname { display: none; }
 }
 </style>
@@ -2172,7 +2240,10 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
     <!-- A. HEADER -->
     <div class="mq-dash-header">
       <div class="mq-dash-user">
-        <div class="mq-dash-avatar" id="dash-avatar">MQ</div>
+        <button type="button" class="mq-dash-avatar-btn" id="dash-avatar-btn" aria-label="Ubah foto profil" title="Ubah foto profil">
+          <span class="mq-dash-avatar" id="dash-avatar">MQ</span>
+          <span class="mq-avatar-badge" aria-hidden="true">📷</span>
+        </button>
         <div>
           <div class="mq-dash-greet">Selamat datang di MagnetoQuest</div>
           <h1 class="mq-dash-name" id="dash-name">Siswa</h1>
@@ -2238,6 +2309,18 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
       <button type="button" class="mq-modal-close" id="mq-prof-close" aria-label="Tutup">×</button>
     </div>
     <form id="mq-prof-form">
+      <div class="mq-prof-avatar-box">
+        <div class="mq-prof-avatar-preview" id="prof-avatar-preview">MQ</div>
+        <div class="mq-prof-avatar-actions">
+          <div class="mq-prof-avatar-title">Foto Profil</div>
+          <div class="mq-prof-avatar-btns">
+            <button type="button" id="prof-avatar-pick">Unggah Foto</button>
+            <button type="button" id="prof-avatar-del" hidden>Hapus Foto</button>
+          </div>
+          <div class="mq-prof-avatar-hint" id="prof-avatar-hint">JPG, PNG, atau WebP (maks. 8 MB).</div>
+          <input type="file" id="prof-avatar-input" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+      </div>
       <div class="mq-field">
         <label for="prof-name">Nama lengkap</label>
         <div class="mq-input-wrap">
@@ -3528,6 +3611,8 @@ let currentUser = null;
 let currentProfile = null;
 let hasStartedLearning = false;
 let photoStoragePath = null;
+let currentAvatarDataUrl = "";
+let avatarStoragePath = null;
 let lastSavedAt = null;
 let syncState = "saved"; // "saved" | "saving" | "unsynced" | "error"
 let isDirty = false;
@@ -4295,13 +4380,13 @@ function renderDashboard() {
   const className = prof.class_name || $("kl").value.trim() || "-";
   const studentNo = prof.student_number || $("absen").value.trim() || "-";
 
-  $("dash-avatar").textContent = initialsOf(fullName, email);
   $("dash-name").textContent = fullName;
   $("dash-meta").textContent = "Kelas " + className + " · No. Absen " + studentNo;
   $("info-name").textContent = fullName;
   $("info-email").textContent = email;
   $("info-class").textContent = className;
   $("info-absen").textContent = studentNo;
+  renderAvatarUI();
 
   const pct = prog();
   const resumeStage = getResumableStage();
@@ -4342,6 +4427,188 @@ function renderDashboard() {
   updateSyncUI(syncState);
 }
 
+function avatarLocalKey(uid) {
+  return "mq_avatar_" + uid;
+}
+
+function readAvatarLocal(uid) {
+  if (!uid) return "";
+  try {
+    return localStorage.getItem(avatarLocalKey(uid)) || "";
+  } catch (_) {
+    return "";
+  }
+}
+
+function writeAvatarLocal(uid, dataUrl) {
+  if (!uid) return;
+  try {
+    if (dataUrl) localStorage.setItem(avatarLocalKey(uid), dataUrl);
+    else localStorage.removeItem(avatarLocalKey(uid));
+  } catch (_) {}
+}
+
+function setAvatarSlot(el, dataUrl, fallbackText) {
+  if (!el) return;
+  el.textContent = "";
+  if (dataUrl) {
+    const img = document.createElement("img");
+    img.src = dataUrl;
+    img.alt = "Foto profil";
+    el.appendChild(img);
+  } else {
+    el.textContent = fallbackText;
+  }
+}
+
+function renderAvatarUI() {
+  const prof = currentProfile || {};
+  const name = prof.full_name || (currentUser && currentUser.email) || "Siswa";
+  const email = prof.email || (currentUser && currentUser.email) || "";
+  const init = initialsOf(name, email);
+
+  setAvatarSlot($("nav-avatar"), currentAvatarDataUrl, init);
+  setAvatarSlot($("dash-avatar"), currentAvatarDataUrl, init);
+  setAvatarSlot($("prof-avatar-preview"), currentAvatarDataUrl, init);
+
+  const delBtn = $("prof-avatar-del");
+  if (delBtn) delBtn.hidden = !currentAvatarDataUrl;
+  const pickBtn = $("prof-avatar-pick");
+  if (pickBtn) pickBtn.textContent = currentAvatarDataUrl ? "Ganti Foto" : "Unggah Foto";
+}
+
+function cropAvatarSquare(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)) {
+      reject(new Error("File harus berupa gambar (JPG, PNG, atau WebP)."));
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      reject(new Error("Ukuran foto terlalu besar (maksimal 8 MB)."));
+      return;
+    }
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const side = Math.min(w, h);
+        const sx = Math.round((w - side) / 2);
+        const sy = Math.round((h - side) / 2);
+        const size = 256;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+        resolve(canvas.toDataURL("image/jpeg", 0.86));
+      } catch (err) {
+        reject(err);
+      } finally {
+        URL.revokeObjectURL(objUrl);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error("Foto tidak dapat dibaca."));
+    };
+    img.src = objUrl;
+  });
+}
+
+async function restoreAvatarForUser(user) {
+  if (!user) return;
+  const cached = readAvatarLocal(user.id);
+  if (cached) {
+    currentAvatarDataUrl = cached;
+    renderAvatarUI();
+  }
+  const client = getClient();
+  if (!client) return;
+  const meta = user.user_metadata || {};
+  let path = meta.avatar_path;
+  if (path === null) {
+    currentAvatarDataUrl = "";
+    writeAvatarLocal(user.id, "");
+    renderAvatarUI();
+    return;
+  }
+  if (!path) {
+    try {
+      const { data: files } = await client.storage.from(PHOTO_BUCKET).list(user.id, { limit: 10 });
+      const found = Array.isArray(files) && files.find(f => f && f.name === "avatar.jpg");
+      if (found) path = user.id + "/avatar.jpg";
+    } catch (_) {}
+  }
+  if (!path) return;
+  avatarStoragePath = path;
+  try {
+    const { data, error } = await client.storage.from(PHOTO_BUCKET).download(path);
+    if (error || !data) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        currentAvatarDataUrl = reader.result;
+        writeAvatarLocal(user.id, reader.result);
+        renderAvatarUI();
+      }
+    };
+    reader.readAsDataURL(data);
+  } catch (_) {}
+}
+
+async function uploadProfileAvatar(file) {
+  if (!currentUser || !file) return;
+  setAlert("prof-msg", "");
+  setBtnLoading("prof-avatar-pick", true, currentAvatarDataUrl ? "Ganti Foto" : "Unggah Foto", "Mengunggah...");
+  try {
+    const dataUrl = await cropAvatarSquare(file);
+    currentAvatarDataUrl = dataUrl;
+    writeAvatarLocal(currentUser.id, dataUrl);
+    renderAvatarUI();
+
+    const client = getClient();
+    if (client) {
+      const path = currentUser.id + "/avatar.jpg";
+      const blob = dataUrlToBlob(dataUrl);
+      const { error: upErr } = await client.storage.from(PHOTO_BUCKET).upload(path, blob, {
+        upsert: true,
+        contentType: "image/jpeg"
+      });
+      if (upErr) throw upErr;
+      avatarStoragePath = path;
+      await client.auth.updateUser({ data: { avatar_path: path } });
+    }
+    setAlert("prof-msg", "Foto profil berhasil diperbarui.", "ok");
+    toast("Foto profil tersimpan.", "ok");
+  } catch (err) {
+    setAlert("prof-msg", "Foto profil disimpan sementara di perangkat, namun gagal unggah ke server: " + friendlyAuthError(err), "warn");
+  } finally {
+    setBtnLoading("prof-avatar-pick", false, currentAvatarDataUrl ? "Ganti Foto" : "Unggah Foto");
+    renderAvatarUI();
+  }
+}
+
+async function removeProfileAvatar() {
+  if (!currentUser) return;
+  setAlert("prof-msg", "");
+  const prevPath = avatarStoragePath || (currentUser.id + "/avatar.jpg");
+  currentAvatarDataUrl = "";
+  avatarStoragePath = null;
+  writeAvatarLocal(currentUser.id, "");
+  renderAvatarUI();
+
+  const client = getClient();
+  if (client) {
+    try {
+      await client.storage.from(PHOTO_BUCKET).remove([prevPath]);
+      await client.auth.updateUser({ data: { avatar_path: null } });
+    } catch (_) {}
+  }
+  toast("Foto profil dihapus.", "info");
+}
+
 function updateNavAuthUI() {
   const loggedIn = !!currentUser;
   $("nav-dash").hidden = !loggedIn;
@@ -4349,8 +4616,8 @@ function updateNavAuthUI() {
   $("nav-user-btn").hidden = !loggedIn;
   if (loggedIn) {
     const name = (currentProfile && currentProfile.full_name) || currentUser.email || "Siswa";
-    $("nav-avatar").textContent = initialsOf(name, currentUser.email);
     $("nav-uname").textContent = name.split(" ")[0];
+    renderAvatarUI();
   }
 }
 
@@ -4449,6 +4716,7 @@ async function ensureProfileAndProgress(user) {
     console.warn("Gagal memuat progres dari Supabase:", loadProgError);
     updateSyncUI("error", loadProgError.message || "Gagal memuat progres");
   }
+  restoreAvatarForUser(user);
 }
 
 /* ---------- Auth View Switching ---------- */
@@ -4806,6 +5074,8 @@ function bindAuthEvents() {
     }
     currentUser = null;
     currentProfile = null;
+    currentAvatarDataUrl = "";
+    avatarStoragePath = null;
     resetAppRuntimeState();
     updateNavAuthUI();
     switchAuthView("login");
@@ -4814,7 +5084,7 @@ function bindAuthEvents() {
   };
 
   // PROFILE MODAL & RESET PROGRESS
-  $("dash-profile-btn").onclick = () => {
+  function openProfileModal() {
     const p = currentProfile || {};
     $("prof-name").value = p.full_name || "";
     $("prof-email").value = p.email || (currentUser && currentUser.email) || "";
@@ -4823,8 +5093,18 @@ function bindAuthEvents() {
     $("reset-confirm-box").hidden = true;
     $("btn-reset-arm").hidden = false;
     setAlert("prof-msg", "");
+    renderAvatarUI();
     $("mq-profile-modal").hidden = false;
+  }
+  $("dash-profile-btn").onclick = openProfileModal;
+  $("dash-avatar-btn").onclick = openProfileModal;
+  $("prof-avatar-pick").onclick = () => $("prof-avatar-input").click();
+  $("prof-avatar-input").onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (f) uploadProfileAvatar(f);
   };
+  $("prof-avatar-del").onclick = removeProfileAvatar;
   $("mq-prof-close").onclick = () => { $("mq-profile-modal").hidden = true; };
   $("mq-profile-modal").onclick = e => {
     if (e.target === $("mq-profile-modal")) $("mq-profile-modal").hidden = true;
@@ -4844,6 +5124,7 @@ function bindAuthEvents() {
     if (!client) return;
     setBtnLoading("prof-save-btn", true, "Simpan Perubahan Profil", "Menyimpan...");
     try {
+      const prevProf = currentProfile ? Object.assign({}, currentProfile) : {};
       const { data, error } = await client
         .from("student_profiles")
         .upsert({
@@ -4857,6 +5138,24 @@ function bindAuthEvents() {
         .single();
       if (error) throw error;
       currentProfile = data;
+      let syncedStage1 = false;
+      if (!$("nm").value.trim() || $("nm").value.trim() === (prevProf.full_name || "")) {
+        $("nm").value = fullName;
+        syncedStage1 = true;
+      }
+      if (!$("kl").value.trim() || $("kl").value.trim() === (prevProf.class_name || "")) {
+        $("kl").value = className;
+        syncedStage1 = true;
+      }
+      if (!$("absen").value.trim() || $("absen").value.trim() === (prevProf.student_number || "")) {
+        $("absen").value = studentNo;
+        syncedStage1 = true;
+      }
+      if (syncedStage1) {
+        renderRp();
+        renderStepper(0);
+        markDirty(true);
+      }
       updateNavAuthUI();
       renderDashboard();
       setAlert("prof-msg", "Profil berhasil diperbarui.", "ok");
@@ -5041,7 +5340,16 @@ Object.assign(I18N, {
   "Selesai": "Completed",
   "Sedang dikerjakan": "In progress",
   "Belum dimulai": "Not started",
-  "Profil & Pengaturan": "Profile & Settings"
+  "Profil & Pengaturan": "Profile & Settings",
+  "Foto Profil": "Profile Photo",
+  "Unggah Foto": "Upload Photo",
+  "Ganti Foto": "Change Photo",
+  "Hapus Foto": "Remove Photo",
+  "JPG, PNG, atau WebP (maks. 8 MB).": "JPG, PNG, or WebP (max 8 MB).",
+  "Profil Siswa": "Student Profile",
+  "Simpan Perubahan Profil": "Save Profile Changes",
+  "Reset Progres Pembelajaran": "Reset Learning Progress",
+  "Reset Progres dari Awal": "Reset Progress from Start"
 });
 
 /* ---------- Inisialisasi Sesi saat Halaman Dibuka ---------- */
@@ -5073,6 +5381,8 @@ async function initApp() {
       if (event === "SIGNED_OUT") {
         currentUser = null;
         currentProfile = null;
+        currentAvatarDataUrl = "";
+        avatarStoragePath = null;
         resetAppRuntimeState();
         updateNavAuthUI();
         return;
