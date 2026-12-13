@@ -1135,7 +1135,7 @@ canvas{border-radius:var(--rs)}
 
 <style id="mq-redesign">
 /* ===== MAGNETOQUEST REDESIGN CLEAN: lapisan akhir. Hanya CSS; ID, class, dan JS tidak diubah. ===== */
-:root{--f:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Montserrat",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+:root{--f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Sora","Plus Jakarta Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 --bg:#f7f9fc;--card:#fff;--soft:#eef3fb;--bd:#dde5f1;--ac:#1d4ed8;--onac:#fff;--sky:#dbeafe;
 --r:12px;--rs:8px;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--navh:64px;--stepH:64px;--W:1160px}
 :root:not([data-theme="light"]){--sky:#173766}
@@ -1509,23 +1509,23 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   box-shadow: 0 10px 30px rgba(11, 27, 59, 0.05);
 }
 .mq-auth-card h1 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   margin: 0 0 6px;
   color: var(--tx);
 }
 .mq-auth-sub {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--mu);
   margin: 0 0 20px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 .mq-field {
   margin-bottom: 14px;
 }
 .mq-field label {
   display: block;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--tx);
   margin-bottom: 6px;
@@ -1551,7 +1551,7 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   border-radius: 12px;
   background: var(--card);
   color: var(--tx);
-  font: 400 14.5px var(--f);
+  font: 400 15.5px var(--f);
   transition: border-color .2s, box-shadow .2s;
 }
 .mq-input-wrap input.has-eye {
@@ -1755,15 +1755,15 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   margin-bottom: 2px;
 }
 .mq-dash-name {
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: clamp(22px, 2.4vw, 28px);
   font-weight: 800;
   color: var(--tx);
   margin: 0;
 }
 .mq-dash-meta {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--mu);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .mq-dash-actions {
   display: flex;
@@ -1833,12 +1833,12 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 }
 .mq-stat-chip span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--mu);
   margin-bottom: 2px;
 }
 .mq-stat-chip strong {
-  font-size: 16px;
+  font-size: 17px;
   font-family: var(--mono);
   color: var(--tx);
 }
@@ -1917,14 +1917,14 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 }
 .mq-stage-num {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--mu);
 }
 .mq-badge {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 99px;
   white-space: nowrap;
 }
@@ -1941,15 +1941,15 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   color: var(--mu);
 }
 .mq-stage-title {
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--tx);
   line-height: 1.35;
 }
 .mq-stage-detail {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--mu);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Autosave Bar inside #flow & Sync Badge */
@@ -1978,20 +1978,20 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   flex-wrap: wrap;
 }
 #mq-back-dash, #mq-save-now {
-  min-height: 36px !important;
-  padding: 6px 12px !important;
-  font-size: 13px !important;
-  border-radius: 9px !important;
+  min-height: 38px !important;
+  padding: 7px 14px !important;
+  font-size: 14px !important;
+  border-radius: 10px !important;
 }
 .mq-sync-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 99px;
   background: var(--soft);
   border: 1px solid var(--bd);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--tx);
   transition: background .2s, border-color .2s, color .2s;
@@ -2027,10 +2027,10 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   flex-wrap: wrap;
 }
 #dash-save-now {
-  min-height: 36px !important;
-  padding: 6px 14px !important;
-  font-size: 13px !important;
-  border-radius: 9px !important;
+  min-height: 38px !important;
+  padding: 7px 15px !important;
+  font-size: 14px !important;
+  border-radius: 10px !important;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2041,9 +2041,9 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   gap: 6px;
 }
 .mq-sync-time {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--mu);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Profile & Reset Modal */
@@ -2122,7 +2122,230 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   .mq-dash-save-row { align-items: flex-start; }
 }
 </style>
+<style id="mq-dynamic-glass-css">
+/* ===== MAGNETOQUEST CLEAN DYNAMIC GLASS ===== */
+:root {
+  --mq-lx: 50vw;
+  --mq-ly: 22vh;
+  --mq-glass-bg: color-mix(in srgb, var(--card) 74%, transparent);
+  --mq-glass-bar: color-mix(in srgb, var(--card) 78%, transparent);
+  --mq-glass-soft: color-mix(in srgb, var(--soft) 68%, transparent);
+  --mq-glass-bd: color-mix(in srgb, var(--tx) 12%, transparent);
+  --mq-glass-rim: rgba(255, 255, 255, 0.58);
+  --mq-glass-sheen: rgba(255, 255, 255, 0.34);
+  --mq-glass-sh: 0 12px 32px -16px rgba(11, 27, 59, 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mq-glass-bg: color-mix(in srgb, var(--card) 68%, transparent);
+    --mq-glass-bar: color-mix(in srgb, var(--card) 76%, transparent);
+    --mq-glass-soft: color-mix(in srgb, var(--soft) 62%, transparent);
+    --mq-glass-bd: color-mix(in srgb, var(--tx) 16%, transparent);
+    --mq-glass-rim: rgba(255, 255, 255, 0.14);
+    --mq-glass-sheen: rgba(147, 197, 253, 0.14);
+    --mq-glass-sh: 0 16px 36px -16px rgba(0, 0, 0, 0.48);
+  }
+}
+:root[data-theme="dark"] {
+  --mq-glass-bg: color-mix(in srgb, var(--card) 68%, transparent);
+  --mq-glass-bar: color-mix(in srgb, var(--card) 76%, transparent);
+  --mq-glass-soft: color-mix(in srgb, var(--soft) 62%, transparent);
+  --mq-glass-bd: color-mix(in srgb, var(--tx) 16%, transparent);
+  --mq-glass-rim: rgba(255, 255, 255, 0.14);
+  --mq-glass-sheen: rgba(147, 197, 253, 0.14);
+  --mq-glass-sh: 0 16px 36px -16px rgba(0, 0, 0, 0.48);
+}
+
+#mq-glass-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mq-g-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(92px);
+  opacity: 0.16;
+  will-change: transform;
+  animation: mqOrbDrift 24s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+.mq-g-orb-1 {
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  left: -100px;
+  background: var(--ac);
+}
+.mq-g-orb-2 {
+  width: 440px;
+  height: 440px;
+  bottom: -150px;
+  right: -90px;
+  background: var(--cy);
+  animation-delay: -9s;
+  animation-duration: 28s;
+}
+.mq-g-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    520px circle at var(--mq-lx) var(--mq-ly),
+    color-mix(in srgb, var(--ac) 9%, transparent),
+    transparent 70%
+  );
+}
+@keyframes mqOrbDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(42px, 28px, 0) scale(1.07); }
+}
+
+#hero, #about, #flow, #auth, #dashboard {
+  position: relative;
+  z-index: 1;
+}
+#auth, #dashboard {
+  background: transparent !important;
+}
+
+/* Frosted bars */
+#nav, #fnav, #stp {
+  background: var(--mq-glass-bar) !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border-color: var(--mq-glass-bd) !important;
+  box-shadow: 0 8px 24px -16px rgba(11, 27, 59, 0.18);
+}
+
+/* Clean Dynamic Glass cards */
+.mq-auth-card,
+.mq-dash-header,
+.mq-dash-card,
+.mq-stage-card,
+.mq-modal-card,
+#mq-save-bar,
+#flow .box,
+#flow .hd,
+.bridge,
+.q,
+.mp .sec,
+.card,
+.tips,
+#tmp,
+#svp,
+#coach {
+  background: var(--mq-glass-bg) !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--mq-glass-bd) !important;
+  box-shadow: var(--mq-glass-sh), inset 0 1px 0 0 var(--mq-glass-rim) !important;
+}
+
+/* Pointer-reactive specular sheen on primary glass cards */
+.mq-auth-card,
+.mq-dash-header,
+.mq-dash-card,
+.mq-stage-card,
+#mq-save-bar {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mq-auth-card::before,
+.mq-dash-header::before,
+.mq-dash-card::before,
+.mq-stage-card::before,
+#mq-save-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mq-cx, 50%) var(--mq-cy, 0%),
+    var(--mq-glass-sheen),
+    transparent 68%
+  );
+  opacity: 0.9;
+}
+.mq-auth-card > *,
+.mq-dash-header > *,
+.mq-dash-card > *,
+.mq-stage-card > *,
+#mq-save-bar > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mq-stage-card:hover:not(:disabled),
+.mq-dash-card:hover {
+  border-color: color-mix(in srgb, var(--ac) 34%, var(--mq-glass-bd)) !important;
+}
+.mq-stage-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.mq-stage-card.is-cur {
+  background: var(--mq-glass-soft) !important;
+  border-color: color-mix(in srgb, var(--ac) 46%, var(--mq-glass-bd)) !important;
+}
+.mq-stat-chip,
+.mq-info-item,
+.mq-prof-avatar-box {
+  background: var(--mq-glass-soft) !important;
+  border: 1px solid var(--mq-glass-bd);
+}
+.mq-input-wrap input,
+input[type=text],
+input[type=number],
+select,
+textarea {
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+}
+.mq-prog-track {
+  background: var(--mq-glass-soft);
+  border-color: var(--mq-glass-bd);
+}
+.mq-modal-card {
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+#mq-profile-modal {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-g-orb { animation: none; }
+  .mq-auth-card, .mq-dash-header, .mq-dash-card, .mq-stage-card, #mq-save-bar { transition: none; }
+  .mq-g-spotlight { display: none; }
+}
+body.printing #mq-glass-backdrop { display: none !important; }
+body.printing .mq-auth-card,
+body.printing .mq-dash-header,
+body.printing .mq-dash-card,
+body.printing .mq-stage-card,
+body.printing #mq-save-bar,
+body.printing #flow .box,
+body.printing #flow .hd,
+body.printing .bridge,
+body.printing .q,
+body.printing .mp .sec {
+  background: #fff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+@media print {
+  #mq-glass-backdrop { display: none !important; }
+}
+</style>
 </head><body>
+<div id="mq-glass-backdrop" aria-hidden="true">
+  <div class="mq-g-orb mq-g-orb-1"></div>
+  <div class="mq-g-orb mq-g-orb-2"></div>
+  <div class="mq-g-spotlight"></div>
+</div>
 <nav id="nav" aria-label="Menu utama"><div class="ni"><button data-v="hero">Beranda</button><button data-v="dashboard" id="nav-dash" hidden>Profile</button><button data-v="flow">Belajar</button></div><button type="button" class="nbrand" data-v="hero" aria-label="MagnetoQuest, ke Beranda"><span>Magneto</span><b>Quest</b></button><button id="tm" aria-haspopup="dialog" aria-expanded="false" aria-label="Waktu belajar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmt">Waktu</span></button><button id="sv" aria-haspopup="dialog" aria-expanded="false" aria-label="Pengaturan suara"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="ab" data-v="about">Tentang</button><button id="th" aria-label="Ganti tema terang atau gelap"><span class="mdt">Tema </span>gelap</button><button id="lg" aria-label="Bahasa / Language"><b>ID</b> / EN</button><button type="button" id="nav-auth-btn">Masuk</button><button type="button" id="nav-user-btn" hidden aria-label="Buka Dashboard Siswa"><span id="nav-avatar"></span><span id="nav-uname"></span></button></nav>
 <div id="tmp" role="dialog" aria-label="Waktu belajar" hidden>
 <div class="tph"><b>Waktu belajar</b><button id="tmx" aria-label="Tutup">×</button></div>
@@ -5635,10 +5858,57 @@ Object.assign(I18N, {
 try { if (typeof frBuild === "function") frBuild(); } catch (_) {}
 try { if (LANG === "en") setLang("en"); } catch (_) {}
 
+function initDynamicGlass() {
+  if (typeof window === "undefined" || window.__mqGlassInit) return;
+  window.__mqGlassInit = true;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const rootStyle = document.documentElement.style;
+  let targetX = window.innerWidth * 0.5;
+  let targetY = window.innerHeight * 0.22;
+  let curX = targetX;
+  let curY = targetY;
+  let rafId = 0;
+
+  function step() {
+    rafId = 0;
+    const dx = targetX - curX;
+    const dy = targetY - curY;
+    curX += dx * 0.16;
+    curY += dy * 0.16;
+    rootStyle.setProperty("--mq-lx", curX.toFixed(1) + "px");
+    rootStyle.setProperty("--mq-ly", curY.toFixed(1) + "px");
+
+    const cards = document.querySelectorAll(".mq-auth-card, .mq-dash-header, .mq-dash-card, .mq-stage-card, #mq-save-bar");
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      if (!card.offsetParent && card.offsetWidth === 0) continue;
+      const r = card.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const px = ((curX - r.left) / r.width) * 100;
+      const py = ((curY - r.top) / r.height) * 100;
+      card.style.setProperty("--mq-cx", px.toFixed(1) + "%");
+      card.style.setProperty("--mq-cy", py.toFixed(1) + "%");
+    }
+
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  window.addEventListener("pointermove", e => {
+    if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!rafId) rafId = requestAnimationFrame(step);
+  }, { passive: true });
+}
+
 /* ---------- Inisialisasi Sesi saat Halaman Dibuka ---------- */
 async function initApp() {
   window.__mqBooting = true;
   syncNavHeight();
+  initDynamicGlass();
   window.addEventListener("resize", syncNavHeight);
   bindAuthEvents();
   bindAutosaveHooks();
