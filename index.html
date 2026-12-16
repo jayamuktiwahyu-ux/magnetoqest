@@ -1952,100 +1952,6 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   line-height: 1.45;
 }
 
-/* Autosave Bar inside #flow & Sync Badge */
-#mq-save-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 10px 14px;
-  margin-bottom: 18px;
-}
-.mq-save-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.mq-save-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-#mq-back-dash, #mq-save-now {
-  min-height: 38px !important;
-  padding: 7px 14px !important;
-  font-size: 14px !important;
-  border-radius: 10px !important;
-}
-.mq-sync-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 99px;
-  background: var(--soft);
-  border: 1px solid var(--bd);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--tx);
-  transition: background .2s, border-color .2s, color .2s;
-}
-.mq-sync-pill.is-saved {
-  background: rgba(21, 128, 61, 0.1);
-  border-color: rgba(21, 128, 61, 0.3);
-  color: var(--gr);
-}
-.mq-sync-pill.is-saving {
-  background: rgba(29, 78, 216, 0.1);
-  border-color: rgba(29, 78, 216, 0.35);
-  color: var(--ac);
-}
-.mq-sync-pill.is-unsynced {
-  background: rgba(217, 119, 6, 0.12);
-  border-color: rgba(217, 119, 6, 0.35);
-  color: var(--or-tx, var(--or));
-}
-.mq-sync-pill.is-error {
-  background: rgba(198, 40, 40, 0.12);
-  border-color: rgba(198, 40, 40, 0.4);
-  color: var(--rd);
-}
-.mq-dash-save-row {
-  display: flex;
-  gap: 10px;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--bd);
-  flex-wrap: wrap;
-}
-#dash-save-now {
-  min-height: 38px !important;
-  padding: 7px 15px !important;
-  font-size: 14px !important;
-  border-radius: 10px !important;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-#mq-save-now {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.mq-sync-time {
-  font-size: 13px;
-  color: var(--mu);
-  line-height: 1.45;
-}
-
 /* Profile & Reset Modal */
 #mq-profile-modal[hidden] { display: none !important; }
 #mq-profile-modal {
@@ -2117,9 +2023,6 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
   .mq-dash-actions { width: 100%; justify-content: flex-start; }
   .mq-dash-card { padding: 18px; }
   .mq-prof-avatar-box { flex-direction: column; align-items: flex-start; }
-  #mq-save-bar { padding: 10px 12px; gap: 8px; }
-  .mq-save-left, .mq-save-right { width: 100%; justify-content: space-between; }
-  .mq-dash-save-row { align-items: flex-start; }
 }
 </style>
 <style id="mq-dynamic-glass-css">
@@ -2224,7 +2127,6 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 .mq-dash-card,
 .mq-stage-card,
 .mq-modal-card,
-#mq-save-bar,
 #flow .box,
 #flow .hd,
 .bridge,
@@ -2246,8 +2148,7 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 .mq-auth-card,
 .mq-dash-header,
 .mq-dash-card,
-.mq-stage-card,
-#mq-save-bar {
+.mq-stage-card {
   position: relative;
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2255,8 +2156,7 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 .mq-auth-card::before,
 .mq-dash-header::before,
 .mq-dash-card::before,
-.mq-stage-card::before,
-#mq-save-bar::before {
+.mq-stage-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -2272,8 +2172,7 @@ h2{font-size:clamp(19px,1vw + 15px,24px)}
 .mq-auth-card > *,
 .mq-dash-header > *,
 .mq-dash-card > *,
-.mq-stage-card > *,
-#mq-save-bar > * {
+.mq-stage-card > * {
   position: relative;
   z-index: 1;
 }
@@ -2317,7 +2216,7 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .mq-g-orb { animation: none; }
-  .mq-auth-card, .mq-dash-header, .mq-dash-card, .mq-stage-card, #mq-save-bar { transition: none; }
+  .mq-auth-card, .mq-dash-header, .mq-dash-card, .mq-stage-card { transition: none; }
   .mq-g-spotlight { display: none; }
 }
 body.printing #mq-glass-backdrop { display: none !important; }
@@ -2325,7 +2224,6 @@ body.printing .mq-auth-card,
 body.printing .mq-dash-header,
 body.printing .mq-dash-card,
 body.printing .mq-stage-card,
-body.printing #mq-save-bar,
 body.printing #flow .box,
 body.printing #flow .hd,
 body.printing .bridge,
@@ -2338,6 +2236,621 @@ body.printing .mp .sec {
 }
 @media print {
   #mq-glass-backdrop { display: none !important; }
+}
+</style>
+<style id="mq-scroll-polish">
+/* ===== SCROLL & RESPONSIVE ERGONOMICS (LAPTOP & MOBILE) ===== */
+html, body {
+  overflow-x: clip !important;
+  overscroll-behavior-y: auto;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navh) + var(--stepH) + 16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  -webkit-overflow-scrolling: touch;
+}
+button, a, summary, label, select, input[type="range"] {
+  -webkit-tap-highlight-color: transparent;
+}
+/* Biarkan swipe vertikal pada slider & canvas langsung menggulir halaman di HP */
+input[type="range"], canvas, .fig-svg {
+  touch-action: pan-y;
+}
+/* Kontainer gulir horizontal agar halus & tidak memicu back/forward browser */
+#tbw, #tbw4, .cp, #st6 .box table, .tabs, #stl2, .abn, .kv, .cmp {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+/* Pastikan elemen yang difokuskan tidak tertutup bar atas/bawah */
+#flow input, #flow textarea, #flow select, #flow button, #flow .box, #flow .q {
+  scroll-margin-top: calc(var(--navh) + var(--stepH) + 18px);
+  scroll-margin-bottom: 108px;
+}
+.mq-modal-card {
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* Hero tidak menimbulkan scroll berlebih di HP akibat address bar dinamis */
+#hero {
+  min-height: 100dvh;
+}
+.hero {
+  min-height: calc(100dvh - 56px);
+}
+/* Kurangi beban compositing backdrop-filter pada kartu konten agar gulir 60/120fps */
+.mq-auth-card,
+.mq-dash-header,
+.mq-dash-card,
+.mq-stage-card,
+#flow .box,
+#flow .hd,
+.bridge,
+.q,
+.mp .sec,
+.card,
+.tips {
+  background: color-mix(in srgb, var(--card) 93%, transparent) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#nav, #fnav, #stbar {
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+}
+/* Laptop (>= 900px): tata letak 2 kolom terpisah dari HP, lega dan langsung terlihat tanpa perlu scroll saat input */
+@media (min-width: 900px) {
+  :root {
+    --navh: 46px;
+    --stepH: 36px;
+  }
+  #nav {
+    height: var(--navh);
+    padding: 0 18px;
+  }
+  #nav .nl span {
+    width: 28px;
+    height: 28px;
+  }
+  #nav .ni button, #nav #ab, #nav #tm, #nav #sv, #nav #th, #nav #lg, #nav-auth-btn, #nav-user-btn {
+    min-height: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  #stbar {
+    height: var(--stepH);
+  }
+  #stbar .pill, #stbar #stl2 .pill:not(.cur) {
+    width: 26px;
+    height: 26px;
+    font-size: 11.5px;
+  }
+  #stbar .pill.cur {
+    height: 26px;
+    padding: 0 10px 0 3px;
+  }
+  #stbar .pill.cur .sn {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  #stbar .pill.cur .sl {
+    font-size: 12.5px;
+  }
+  #fnav[style*="flex"]::before {
+    height: 48px;
+  }
+  #fprev, #fnext {
+    bottom: 6px;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 16px !important;
+    font-size: 13.5px !important;
+  }
+  #flow {
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  #flow .wrap {
+    max-width: min(94vw, 1280px) !important;
+    padding: calc(var(--navh) + var(--stepH) + 8px) 20px 58px !important;
+  }
+  #flow p {
+    margin-bottom: 8px;
+  }
+  #flow button {
+    min-height: 34px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+  #flow input[type=text], #flow input[type=number], #flow select, #flow textarea {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+  }
+  /* Header tahap ringkas & proporsional di laptop */
+  #flow .hd {
+    display: flex !important;
+    align-items: baseline !important;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0 0 6px !important;
+  }
+  #flow .hd::before {
+    display: inline-block;
+    margin: 0;
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--soft);
+    vertical-align: middle;
+  }
+  #flow .hd .pt, #st2 .pt {
+    font-size: clamp(18px, 1.1vw + 10px, 22px) !important;
+    margin: 0;
+  }
+  #flow .hd .lead2 {
+    margin: 0 !important;
+    font-size: 13px !important;
+  }
+  /* Bridge ringkas 1 baris agar tidak mendominasi ruang kerja */
+  #flow .bridge {
+    margin: 0 0 8px !important;
+    padding: 4px 30px 4px 10px !important;
+    max-width: none !important;
+  }
+  #flow .bridge::after {
+    content: "▾" !important;
+    top: 4px;
+    right: 10px;
+  }
+  #flow .bridge.open::after {
+    content: "▴" !important;
+  }
+  #flow .bridge:not(.open) .bi {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+  #flow .bridge .bn {
+    margin-top: 3px !important;
+    padding-top: 3px !important;
+    font-size: 12.5px !important;
+  }
+  /* Tahap 1: formulir ringkas, pas tanpa scroll */
+  #st1 .idf {
+    padding: 18px 22px;
+    gap: 4px;
+  }
+  #st1 .fl {
+    margin: 6px 0 3px;
+    font-size: 13px;
+  }
+  #flow .cols {
+    gap: 16px !important;
+    align-items: start;
+  }
+  #st3 .cols, #st4 .cols {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  /* Simulasi & Eksperimen: proporsional, tidak kegedean, muat utuh di satu layar */
+  #flow #simbox > .box {
+    padding: 10px 14px !important;
+    margin-bottom: 0 !important;
+  }
+  #flow #simbox .tabs {
+    margin: 0 0 6px !important;
+    padding: 0 0 6px !important;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  #flow #simbox .tabs button, #flow #simbox .tabs .act {
+    min-height: 30px !important;
+    padding: 4px 10px !important;
+    font-size: 12.5px !important;
+  }
+  #flow #simbox canvas#cv {
+    max-height: clamp(120px, 21vh, 185px) !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+    border-width: 1.5px !important;
+  }
+  #flow #simbox .brow, #flow #st6 .brow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    margin: 6px 0 !important;
+    padding: 5px 10px !important;
+    gap: 10px !important;
+    overflow-x: auto;
+  }
+  #flow #simbox .brow > div:first-child, #flow #st6 .brow > div:first-child {
+    white-space: nowrap;
+    flex: none;
+    font-size: 13px;
+  }
+  #flow #simbox .brow .f, #flow #st6 .brow .f {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    min-width: 0;
+    flex: 1 1 auto;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  #flow #simbox .big, #flow #st6 .big {
+    font-size: 20px !important;
+  }
+  #flow #simbox .row, #flow #st6 .row {
+    margin: 3px 0 !important;
+    gap: 6px !important;
+  }
+  #flow #simbox .row label, #flow #st6 .row label {
+    width: 136px;
+    font-size: 12.5px;
+  }
+  #flow #simbox .row > b, #flow #st6 .row > b {
+    min-width: 64px;
+    font-size: 12.5px;
+    padding: 2px 6px;
+  }
+  #flow #simbox select, #flow #st6 select {
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  #flow #simbox input[type=range], #flow #st6 input[type=range] {
+    height: 22px;
+  }
+  #flow .stp {
+    width: 26px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 14px;
+  }
+  #flow #simbox details.guide {
+    margin: 5px 0 0 !important;
+    padding: 4px 10px !important;
+  }
+  #flow #simbox details.guide summary {
+    font-size: 12.5px;
+  }
+  #st3 #slot3, #st4 #slot4, #st6 .cols > .box:first-child {
+    position: sticky;
+    top: calc(var(--navh) + var(--stepH) + 8px);
+    max-height: calc(100dvh - var(--navh) - var(--stepH) - 62px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Panel kanan Tahap 3 & 4 di laptop: ringkas, bersih, tombol simpan dan tabel langsung terlihat */
+  #st3 #p3, #st4 .pane {
+    max-height: calc(100dvh - var(--navh) - var(--stepH) - 108px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #st3 #p3 .box, #st4 #pr {
+    padding: 10px 14px !important;
+    margin-bottom: 0 !important;
+  }
+  #st3 #p3t {
+    margin: 0 0 6px !important;
+  }
+  #st3 #p3t button, #st4 #exc button, #st5 #exc3 button, #st6 #mets button {
+    min-height: 30px !important;
+    padding: 4px 10px !important;
+    font-size: 12.5px !important;
+  }
+  #st3 #p3 [data-pp="0"] > p:first-of-type, #st3 #cht {
+    padding: 7px 10px !important;
+    margin: 0 0 8px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  #st3 #p3 [data-pp="0"] > p:first-of-type::before, #st3 #cht::before,
+  #st4 #prgoal::before, #st4 #psug::before,
+  #st5 #rq::before, #st6 #ch::before {
+    content: none !important;
+  }
+  #st3 #p3 .opt {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  #st4 #pr {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #st4 #exc {
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0 !important;
+  }
+  #st4 #exc button {
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #st4 #prgoal {
+    order: 2;
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--mu) !important;
+    line-height: 1.35 !important;
+  }
+  #st4 #ctlb {
+    order: 3;
+    margin: 0 !important;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  #st4 .ck {
+    font-size: 12px;
+    padding: 0 8px;
+    line-height: 1.55;
+  }
+  #st4 .prog {
+    order: 4;
+    margin: 0 !important;
+  }
+  #st4 .prog b {
+    font-size: 12.5px;
+  }
+  #st4 #psug {
+    order: 5;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    font-size: 12.5px !important;
+    line-height: 1.38 !important;
+  }
+  #st4 .acts {
+    order: 6;
+    margin: 2px 0 !important;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--card);
+    padding: 3px 0;
+    border-radius: 8px;
+  }
+  #st4 .acts button {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: 13px;
+  }
+  #st4 #tbw4 {
+    order: 7;
+  }
+  #st4 details.ws {
+    order: 8;
+    margin: 2px 0 0 !important;
+    padding: 4px 10px !important;
+  }
+  #st4 details.ws summary {
+    font-size: 12.5px;
+  }
+  #flow #tbw4 th, #flow #tbw4 td, #flow #tbw th, #flow #tbw td {
+    padding: 3px 8px !important;
+    font-size: 12.5px !important;
+  }
+  /* Tahap 5 & 6 di laptop */
+  #st5 .box, #st6 .box {
+    padding: 10px 14px !important;
+    margin-bottom: 10px !important;
+  }
+  #st5 #g1 {
+    max-height: clamp(140px, 22vh, 195px) !important;
+    width: auto !important;
+    margin: 0 auto;
+  }
+  #st5 #rq {
+    padding: 6px 10px !important;
+    margin: 0 0 6px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  #st5 #ro .opt {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  #st6 canvas#ct {
+    max-height: clamp(82px, 14vh, 115px) !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+  }
+  #st6 #ch {
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+    margin: 4px 0 !important;
+    line-height: 1.38 !important;
+  }
+  #st6 #tf {
+    font-size: 12.5px;
+    margin: 4px 0 0 !important;
+  }
+  #st6 #mets {
+    gap: 5px;
+    margin: 0 0 6px !important;
+  }
+  #st6 #mi {
+    font-size: 12.5px;
+    margin: 0 0 6px !important;
+  }
+  #st6 .box {
+    overflow-x: visible;
+  }
+  #st6 .box table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  #st6 .box th, #st6 .box td {
+    padding: 4px 8px !important;
+    font-size: 12.5px !important;
+  }
+  /* Tahap 7 di laptop */
+  #st7 .qnav {
+    margin: 0 0 8px;
+    gap: 5px;
+  }
+  #st7 .qb {
+    width: 34px;
+    height: 34px;
+    font-size: 12.5px;
+  }
+  #st7 #qcard .box {
+    padding: 14px 18px !important;
+  }
+  #st7 #qcard h3 {
+    font-size: 15.5px;
+    margin: 0 0 8px;
+  }
+  #st7 #qcard .opt {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+  }
+  /* Tahap 8 di laptop */
+  #st8 .rcol {
+    position: sticky;
+    top: calc(var(--navh) + var(--stepH) + 8px);
+  }
+  #st8 #sum {
+    padding: 10px 12px !important;
+    margin-bottom: 8px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  #st8 .task {
+    padding: 6px 10px !important;
+    margin: 0 0 6px !important;
+    font-size: 13px !important;
+  }
+  #st8 details.ws {
+    padding: 6px 10px !important;
+    margin: 0 0 6px !important;
+  }
+  #st8 #kes {
+    height: 110px !important;
+    min-height: 90px !important;
+    font-size: 13.5px;
+  }
+  #flow #rpw.pane {
+    max-height: calc(100dvh - var(--navh) - var(--stepH) - 118px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  #auth {
+    padding: calc(var(--navh) + 14px) var(--s2) 28px;
+  }
+  .mq-auth-brand {
+    margin-bottom: 10px;
+  }
+  .mq-auth-card {
+    padding: 18px 22px;
+  }
+  .mq-auth-sub {
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .mq-field {
+    margin-bottom: 10px;
+  }
+  #flow .wrap {
+    padding-top: calc(var(--navh) + var(--stepH) + 6px) !important;
+  }
+  #flow .bridge {
+    margin-bottom: 6px !important;
+    padding: 4px 30px 4px 10px !important;
+  }
+  #flow #simbox canvas#cv {
+    max-height: clamp(105px, 18vh, 150px) !important;
+  }
+  #flow #simbox .brow {
+    padding: 4px 10px !important;
+    margin: 4px 0 !important;
+  }
+  #flow #simbox .row {
+    margin: 2px 0 !important;
+  }
+  #flow #simbox details.guide {
+    padding: 4px 10px !important;
+    margin-top: 4px !important;
+  }
+}
+/* Mobile: ringkas header, bebas lag, satu alur scroll vertikal yang lega */
+@media (max-width: 899px) {
+  .mq-g-orb {
+    animation: none !important;
+    filter: blur(56px);
+    opacity: 0.12;
+  }
+  #nav, #fnav, #stbar {
+    background: color-mix(in srgb, var(--card) 96%, transparent) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #flow .wrap {
+    padding-top: calc(var(--navh) + var(--stepH) + 14px) !important;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #st4 #simbox canvas#cv {
+    max-height: 150px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+  }
+  #st4 #ws {
+    order: 8;
+  }
+  #st6 .box {
+    overflow-x: visible !important;
+  }
+  #st6 .box table {
+    display: block !important;
+    overflow-x: auto !important;
+    max-width: 100%;
+  }
+  #st8 .rcol {
+    position: static;
+  }
+  #flow #rpw.pane {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --stepH: 46px;
+  }
+  #nav {
+    min-height: 0;
+    padding: 6px 10px;
+    row-gap: 4px;
+  }
 }
 </style>
 </head><body>
@@ -2546,10 +3059,6 @@ body.printing .mp .sec {
         </div>
       </div>
       <div class="mq-dash-actions">
-        <span class="mq-sync-pill" id="dash-sync-pill">
-          <span id="dash-sync-dot">🟢</span>
-          <span id="dash-sync-text">Tersimpan</span>
-        </span>
         <button type="button" id="dash-profile-btn">Profil &amp; Pengaturan</button>
         <button type="button" id="dash-logout-btn">Keluar</button>
       </div>
@@ -2571,10 +3080,6 @@ body.printing .mp .sec {
         </div>
         <button type="button" class="solid mq-cta-main" id="dash-cta">MULAI PEMBELAJARAN →</button>
         <p class="mq-cta-sub" id="dash-cta-sub">Siap memulai tahap 1: Identitas</p>
-        <div class="mq-dash-save-row">
-          <span class="mq-sync-time" id="dash-last-saved">Terakhir disimpan: belum ada</span>
-          <button type="button" id="dash-save-now">Simpan Progres</button>
-        </div>
       </div>
 
       <div class="mq-dash-card">
@@ -2753,19 +3258,6 @@ body.printing .mp .sec {
 </div></div></div></section>
 
 <section id="flow" style="display:none"><div class="wrap">
-<div id="mq-save-bar" aria-live="polite">
-  <div class="mq-save-left">
-    <button type="button" id="mq-back-dash">← Dashboard</button>
-    <span class="mq-sync-pill" id="mq-save-status">
-      <span id="mq-save-dot">🟢</span>
-      <span id="mq-save-text">Tersimpan</span>
-    </span>
-  </div>
-  <div class="mq-save-right">
-    <span class="mq-sync-time" id="mq-save-time">Terakhir disimpan: -</span>
-    <button type="button" id="mq-save-now">Simpan Progres</button>
-  </div>
-</div>
 
 
 <div class="st on" id="st1"><div class="hd"><h1 class="pt">Identitas</h1></div><div class="bridge" data-b="1"><p class="bi">Kamu akan membantu menjelaskan masalah pemilahan sampah logam dengan konsep Fisika. Isi identitasmu, lalu pelajari masalahnya di tahap Materi.</p><p class="bn" hidden>Identitasmu sudah lengkap. Lanjut ke Materi.</p></div>
@@ -2949,7 +3441,7 @@ body.printing .mp .sec {
 <div class="st" id="st4"><div class="hd"><h1 class="pt">Eksperimen dan pencatatan data</h1><p class="lead2">Tugas: ubah satu variabel, jaga yang lain, lalu simpan 5 data.</p></div>
 <div class="bridge" data-b="4"><p class="bi">Percobaan pada solenoida membantu kamu memahami faktor yang memengaruhi kuat medan elektromagnet. Sementara itu, percobaan kawat lurus memperkuat pemahaman mengenai terbentuknya medan magnet akibat arus listrik.</p><p class="bn" hidden>Data eksperimen telah diperoleh. Sekarang, amati tabel dan grafik untuk menemukan pola hubungan antara variabel yang diubah dengan kuat medan magnet.</p></div><div class="cols"><div id="slot4"></div>
 <div class="pane"><div class="box" id="pr"><div class="chips" id="exc" style="margin-top:0"></div>
-<p id="prgoal" class="sub" style="margin:0 0 6px"></p><details class="ws" id="ws" open></details><div id="ctlb" class="ctlb"></div>
+<p id="prgoal" class="sub" style="margin:0 0 6px"></p><details class="ws" id="ws"></details><div id="ctlb" class="ctlb"></div>
 <div class="prog"><div class="pb"><i id="pbi"></i></div><b id="pbt"></b></div>
 <p class="sub" id="psug" style="margin:0 0 6px"></p>
 <div class="row acts"><button id="rec" class="solid">Simpan data</button><button id="redo">Ulangi</button><button id="cont">Lanjut →</button></div>
@@ -3456,7 +3948,7 @@ function go(n,how){n=Math.max(1,Math.min(8,n));if(n>1&&!idOk()){n=1;coachBlk=tru
  for(let k=1;k<=8;k++)$("st"+k).classList.toggle("on",k==n);
  if(n==3||n==4)$("slot"+n).appendChild($("simbox"));
  $("fprev").textContent=n==1?"← Beranda":"← Sebelumnya";$("fnext").textContent=STG[n-1].n?STG[n-1].n+" →":"Kembali ke Beranda";
- window.scrollTo(0,0);$("toast").className="";camStop();coachShow(n);
+ try{window.scrollTo({top:0,left:0,behavior:"instant"})}catch(_){window.scrollTo(0,0)}$("toast").className="";camStop();coachShow(n);
  if(n==3&&!prepd[0]){prepd[0]=1;scramble(0)}
 if(n==4&&!exps[ex].length)prep();
  update();
@@ -3468,7 +3960,7 @@ function show(v){if(v!="flow")coachHide();["hero","about","flow"].forEach(x=>$(x
 document.addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;const n=+b.dataset.st;if($("flow").style.display=="none")show("flow");
   go(n,b.classList.contains("pill")&&n!=stage?"jump":undefined)});
 document.querySelectorAll("[data-mt]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-mt]").forEach(x=>x.className=x==b?"on":"");document.querySelectorAll(".mp").forEach(p=>p.classList.toggle("on",p.dataset.p==b.dataset.mt))});
-document.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ab]").forEach(x=>x.className=x==b?"on":"");document.querySelectorAll(".abp").forEach(p=>p.classList.toggle("on",p.dataset.p==b.dataset.ab));$("abc").scrollTop=0});
+document.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ab]").forEach(x=>x.className=x==b?"on":"");document.querySelectorAll(".abp").forEach(p=>p.classList.toggle("on",p.dataset.p==b.dataset.ab));$("abc").scrollTop=0;if(window.scrollY>120)window.scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll("#nav [data-v]").forEach(b=>b.onclick=()=>show(b.dataset.v));
 $("go").onclick=()=>{ac();sfx("start");show("flow")};
 $("fprev").onclick=()=>stage==1?show("hero"):go(stage-1,"prev");
@@ -3761,7 +4253,7 @@ box("t",0,0,W,t);box("b",0,b,W,H-b);box("l",0,t,l,b-t);box("r",rr,t,W-rr,b-t);
 var g=q(".ring").style;g.left=l+"px";g.top=t+"px";g.width=rr-l+"px";g.height=b-t+"px";
 var tp=q(".tip"),th=tp.offsetHeight,tw=tp.offsetWidth,y=(H-b>th+80)?b+12:(t>th+16?t-th-12:Math.max(8,H-th-80));
 tp.style.top=y+"px";tp.style.left=Math.max(8,Math.min(W-tw-8,l+(rr-l)/2-tw/2))+"px"}
-function loop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(pos)}
+function loop(){if(R.hidden)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(pos)}
 function show(){var s=steps[ix],e=find(s[0]);
 q(".tn").textContent="Langkah "+(ix+1)+" dari "+steps.length;q(".tt").textContent=s[1];
 q(".nx").textContent=ix==steps.length-1?"Mengerti":"Lanjut →";q(".off").style.display=ix==0?"":"none";
@@ -4048,28 +4540,6 @@ function clearPendingLocal(uid) {
 function updateSyncUI(status, customError) {
   syncState = status;
   lastSyncError = status === "error" ? (customError || "") : "";
-  const map = {
-    saved: ["🟢", "Tersimpan", "is-saved"],
-    saving: ["🔵", "Menyimpan...", "is-saving"],
-    error: ["🔴", "Gagal menyimpan", "is-error"],
-    unsynced: ["🟡", "Belum tersinkronisasi", "is-unsynced"]
-  };
-  const pair = map[status] || map.unsynced;
-  const timeText = lastSavedAt ? ("Terakhir disimpan: " + formatTimeID(lastSavedAt)) : "Terakhir disimpan: belum ada";
-
-  [["mq-save-dot", "mq-save-text", "mq-save-status"], ["dash-sync-dot", "dash-sync-text", "dash-sync-pill"]].forEach(([dId, tId, pId]) => {
-    const d = $(dId), t = $(tId), p = $(pId);
-    if (d) d.textContent = pair[0];
-    if (t) t.textContent = pair[1];
-    if (p) {
-      p.classList.remove("is-saved", "is-saving", "is-unsynced", "is-error");
-      p.classList.add(pair[2]);
-    }
-  });
-  ["mq-save-time", "dash-last-saved"].forEach(id => {
-    const el = $(id);
-    if (el) el.textContent = customError && status === "error" ? (timeText + " · " + customError) : timeText;
-  });
 }
 
 /* ---------- Serialisasi & Restorasi State Pembelajaran ---------- */
@@ -4523,12 +4993,6 @@ function isPermanentSyncError(err) {
   const code = String((err && err.code) || "");
   const m = String((err && err.message) || err || "").toLowerCase();
   return code === "42501" || m.includes("permission denied") || m.includes("row-level security") || m.includes("jwt") || code === "401";
-}
-
-function setSaveButtonsBusy(busy) {
-  ["mq-save-now", "dash-save-now"].forEach(id => {
-    setBtnLoading(id, busy, "Simpan Progres", "Menyimpan...");
-  });
 }
 
 async function syncProgressToSupabase(forceImmediate) {
@@ -5184,7 +5648,10 @@ show = function(v) {
     }
   }
 
-  if (v !== "flow") coachHide();
+  if (v !== "flow") {
+    coachHide();
+    if (currentUser && isDirty) syncProgressToSupabase(true);
+  }
   currentView = v;
 
   ["hero", "about", "flow", "auth", "dashboard"].forEach(id => {
@@ -5197,7 +5664,7 @@ show = function(v) {
     b.classList.toggle("on", b.dataset.v === v);
   });
 
-  window.scrollTo(0, 0);
+  try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (_) { window.scrollTo(0, 0); }
   $("toast").className = "";
 
   if (v === "dashboard") {
@@ -5493,42 +5960,11 @@ function bindAuthEvents() {
     show("flow");
   };
 
-  $("mq-back-dash").onclick = async () => {
-    if (isDirty) await syncProgressToSupabase(true);
-    show("dashboard");
-  };
-
-  async function handleManualSave() {
-    if (!currentUser) {
-      toast("Masuk terlebih dahulu untuk menyimpan progres.", "warn");
-      return;
-    }
-    if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      writePendingLocal(currentUser.id, serializeLearningState());
-      updateSyncUI("unsynced");
-      toast("Sedang offline. Progres disimpan sementara di perangkat ini.", "warn");
-      return;
-    }
-    let ok = false;
-    setSaveButtonsBusy(true);
-    try {
-      ok = await syncProgressToSupabase(true);
-    } finally {
-      setSaveButtonsBusy(false);
-    }
-    if (ok) {
-      toast("Progres berhasil disimpan.", "ok");
-    } else {
-      const msg = lastSyncError || "Periksa koneksi atau izin Supabase.";
-      toast("Gagal menyimpan ke server (tersimpan di perangkat): " + msg, "err");
-    }
-  }
-
-  $("mq-save-now").onclick = handleManualSave;
-  $("dash-save-now").onclick = handleManualSave;
-
   // LOGOUT
   $("dash-logout-btn").onclick = async () => {
+    if (activeSyncPromise) {
+      try { await activeSyncPromise; } catch (_) {}
+    }
     if (isDirty && (!navigator || navigator.onLine !== false)) {
       await syncProgressToSupabase(true);
     }
@@ -5705,10 +6141,13 @@ function bindAutosaveHooks() {
     }
   };
 
-  // Debounced autosave untuk input teks (Identitas & Kesimpulan)
+  // Autosave untuk input teks (Identitas & Kesimpulan): debounce saat mengetik, simpan segera saat selesai/blur
   ["nm", "kl", "absen", "kes"].forEach(id => {
     const el = $(id);
-    if (el) el.addEventListener("input", () => markDirty(false));
+    if (!el) return;
+    el.addEventListener("input", () => markDirty(false));
+    el.addEventListener("change", () => { if (currentUser && isDirty) markDirty(true); });
+    el.addEventListener("blur", () => { if (currentUser && isDirty) markDirty(true); });
   });
 
   // Debounced autosave untuk kontrol simulasi & uji logam
@@ -5749,10 +6188,10 @@ function bindAutosaveHooks() {
     }
   };
 
-  // Tangkap klik tombol penting yang mengubah state tanpa melalui onData()
+  // Tangkap klik tombol penting yang mengubah state tanpa melalui onData(), termasuk aksi final di Tahap 8
   document.addEventListener("click", e => {
     if (window.__mqRestoring || !currentUser) return;
-    if (e.target.closest("[data-mt], #pred button, #chd, #hqo button, #hqn, #ro button, #qs button, #exc button, #exc3 button, #gtog button, #dir, #m1, #m2, #pz, #emb, #mets button, #p3t button, #chn button")) {
+    if (e.target.closest("[data-mt], #pred button, #chd, #hqo button, #hqn, #ro button, #qs button, #exc button, #exc3 button, #gtog button, #dir, #m1, #m2, #pz, #emb, #mets button, #p3t button, #chn button, #dlp, #pr1, #cp")) {
       setTimeout(() => markDirty(true), 20);
     }
   });
@@ -5820,15 +6259,7 @@ Object.assign(I18N, {
   "Perjalanan Belajarmu": "Your Learning Journey",
   "Informasi Siswa": "Student Information",
   "Status Pembelajaran (8 Tahap)": "Learning Status (8 Stages)",
-  "← Dashboard": "← Dashboard",
-  "Simpan Progres": "Save Progress",
-  "Tersimpan": "Saved",
   "Menyimpan...": "Saving...",
-  "Gagal menyimpan": "Save failed",
-  "Belum tersinkronisasi": "Not synced yet",
-  "Terakhir disimpan: -": "Last saved: -",
-  "Terakhir disimpan: belum ada": "Last saved: not yet",
-  "Terakhir disimpan: belum tersimpan": "Last saved: not saved yet",
   "MULAI PEMBELAJARAN →": "START LEARNING →",
   "LANJUTKAN BELAJAR →": "CONTINUE LEARNING →",
   "Data Eksperimen": "Experiment Data",
@@ -5879,7 +6310,7 @@ function initDynamicGlass() {
     rootStyle.setProperty("--mq-lx", curX.toFixed(1) + "px");
     rootStyle.setProperty("--mq-ly", curY.toFixed(1) + "px");
 
-    const cards = document.querySelectorAll(".mq-auth-card, .mq-dash-header, .mq-dash-card, .mq-stage-card, #mq-save-bar");
+    const cards = document.querySelectorAll(".mq-auth-card, .mq-dash-header, .mq-dash-card, .mq-stage-card");
     for (let i = 0; i < cards.length; i++) {
       const card = cards[i];
       if (!card.offsetParent && card.offsetWidth === 0) continue;
@@ -5910,6 +6341,12 @@ async function initApp() {
   syncNavHeight();
   initDynamicGlass();
   window.addEventListener("resize", syncNavHeight);
+  if (typeof ResizeObserver === "function" && $("nav")) {
+    try { new ResizeObserver(syncNavHeight).observe($("nav")); } catch (_) {}
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncNavHeight).catch(() => {});
+  }
   bindAuthEvents();
   bindAutosaveHooks();
 
